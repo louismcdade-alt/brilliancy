@@ -23,6 +23,7 @@ const STATIC_H2 = [
   "What is a brilliant move",
   "How Brilliancy finds them",
   "Is this the same as chess.com",
+  "Is Brilliancy free",
 ];
 
 /**
@@ -89,11 +90,11 @@ check(h1s.length === 1, "JS on: exactly one <h1>", `${h1s.length}: ${JSON.string
 
 /**
  * The h1 count alone is NOT enough, and believing it was is how this script
- * overclaimed. index.html carries three <h2> Q&A sections inside #root. The
+ * overclaimed. index.html carries several <h2> Q&A sections inside #root. The
  * tempting fix for their SEO problem — move that prose OUTSIDE #root so React
  * cannot wipe it — leaves the h1 count at exactly 1, passes an h1-only check,
- * and permanently duplicates three headings and ~400 words on the live page.
- * So count the headings React is supposed to have replaced.
+ * and permanently duplicates every one of those headings and ~500 words on the
+ * live page. So count the headings React is supposed to have replaced.
  */
 const h2s = await on.locator("h2").allInnerTexts();
 const staticOnly = h2s.filter((t) => STATIC_H2.some((s) => t.trim().startsWith(s)));
@@ -125,7 +126,11 @@ check(offWords > 200, "JS off: static copy present inside #root", `${offWords} w
 // Word count alone would survive the prose being replaced by 200 words of
 // anything, so pin the actual sections the SEO pass was written for.
 const missing = STATIC_H2.filter((s) => !rootText.includes(s));
-check(missing.length === 0, "JS off: all three Q&A sections present", missing.join(" | ") || "all present");
+check(
+  missing.length === 0,
+  `JS off: all ${STATIC_H2.length} Q&A sections present`,
+  missing.join(" | ") || "all present",
+);
 const offH1 = await off.locator("h1").count();
 check(offH1 === 1, "JS off: exactly one <h1>", `${offH1}`);
 

@@ -15,11 +15,36 @@
          "chess" and "chess.com" all had to survive intact — brilliancychess.com
          is an exact-match domain for "brilliancy chess" and the whole head is
          tuned around that — so the second site is added to a phrase that already
-         worked instead of replacing it. -->
-    <title>Brilliancy — find the brilliant moves in your chess.com and Lichess games</title>
+         worked instead of replacing it.
+
+         REVISED 2026-08-17, after actually reading the result pages instead of
+         reasoning about the domain. Two findings changed the target:
+
+         1. "brilliancy chess" is an INFORMATIONAL query, not a navigational one.
+            Every page-one result is a glossary entry — chess-teacher.com,
+            chessmind.ai/chess-terms/brilliancy, chessiro.com, chess2ez.com,
+            chess.com's "How To Play A Brilliancy". The engines have decided the
+            phrase means "what does brilliancy mean in chess", which a tool page
+            does not answer. The exact-match domain is worth much less than the
+            note above assumed, because it matches a query whose intent we don't
+            serve. (The fix for that is the Q&A prose below, which DOES serve it.)
+
+         2. "brilliant move finder" is the winnable query, and this title could
+            not match it. The word "finder" appeared nowhere in the document, nor
+            did "analyser"/"analyzer" or "free" — and every competitor ranking on
+            page one leads with exactly those words: "Brilliant Chess - Free Chess
+            Analyzer" (a GitHub Pages site, #2), "RateMyMove - Brilliancy Analyzer
+            for Chess Moves" (#6). Those are not authority sites. We lost on
+            vocabulary, not on trust.
+
+         So: brand first (unchanged, it is the only thing that earns the branded
+         query), then the noun phrase people actually type, then both platforms.
+         "Free" is last because it is the weakest term but a real differentiator
+         against the analysers that gate behind an account. -->
+    <title>Brilliancy — brilliant move finder for chess.com &amp; Lichess, free</title>
     <meta
       name="description"
-      content="Brilliancy finds the brilliant moves (!!) hidden in your chess.com or Lichess games — sound sacrifices, spotted by a chess engine that runs in your browser. No login, no backend, nothing leaves the page."
+      content="Free brilliant move finder for chess.com and Lichess. Brilliancy analyses your recent games and finds the brilliant moves (!!) — the sound sacrifices — with a chess engine that runs in your browser. No login, no backend, nothing leaves the page."
     />
     <link rel="canonical" href="https://brilliancychess.com/" />
     <meta name="application-name" content="Brilliancy" />
@@ -32,6 +57,12 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Brilliancy" />
     <meta property="og:title" content="Brilliancy — find the brilliant moves in your chess.com and Lichess games" />
+    <!-- og:title deliberately keeps the OLD, sentence-shaped phrasing rather than
+         tracking the <title>. The two are read by different audiences: the title
+         is a search result competing on vocabulary, the card is a human deciding
+         whether to click a link a friend posted. "brilliant move finder … free"
+         reads like an ad in a shared card, and shares are the one thing this
+         domain actually needs. -->
     <meta
       property="og:description"
       content="Type any chess.com or Lichess username. A chess engine runs in your browser and surfaces your brilliant moves — the sound sacrifices — next to your ratings and record."
@@ -67,6 +98,64 @@
         ],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
         "isAccessibleForFree": true
+      }
+    </script>
+
+    <!-- FAQPage, mirroring the three <h2> Q&A sections in the body below. Worth
+         being precise about what this does and does not buy, because it is easy
+         to oversell: Google stopped showing FAQ rich results for ordinary sites
+         in 2023, so this will NOT produce the expandable questions in Google's
+         results. It is here for the two audiences that do still read it —
+         **Bing**, which is the index this site is actually in (a `site:` check
+         returns the page on Bing/DuckDuckGo, and it ranks #1 there for a long
+         specific query), and the LLM crawlers that never execute JavaScript and
+         lean heavily on structured data.
+
+         The answers are TRIMMED restatements of the prose below, not new claims.
+         If the body copy changes, change these — a FAQPage that contradicts the
+         visible page is a structured-data violation, not just staleness.
+
+         Deliberately NOT here: aggregateRating. It is the single biggest visual
+         win in a result listing and it would be invented, since nothing on this
+         site collects ratings. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a brilliant move in chess?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A brilliant move is a sacrifice that works. You give up material — a knight, a rook, sometimes a queen — and the position is still winning, because the material buys something worth more than itself: a mating attack, a decisive tempo, a king dragged into the open. It is not simply the best move in the position; chess.com ranks Brilliant above Best and Excellent precisely because a strong move that costs nothing is not brilliant. The other half of the label is that it should be hard to see."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Brilliancy find brilliant moves?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every move you played is checked for whether it puts material on offer, using a static exchange evaluation. Moves that pass are handed to Stockfish 16, compiled to WebAssembly and running in a background thread in your browser, which is asked three things: is the position still good after the sacrifice, how much better is it than the best quiet alternative, and how much better does the move look at depth than it does at a glance. A small learned model weighs those answers together."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Brilliancy the same as the brilliant move label on chess.com?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. chess.com's Brilliant label comes from their own Game Review and is not published in their public API, so Brilliancy is a reconstruction of it rather than the same number. It agrees often enough to be useful and disagrees often enough that you should look at the position yourself — every result shows the board, the move, and the reasons it was flagged. Brilliancy is not affiliated with, endorsed by, or connected to chess.com or Lichess."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Brilliancy free, and does it need a chess.com login?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Brilliancy is free and needs no account or login on either chess.com or Lichess. It reads only the public game archives, and the chess engine runs on your own machine inside your browser, so there is no backend and your games never leave the page."
+            }
+          }
+        ]
       }
     </script>
 
@@ -123,7 +212,7 @@
 
         <h1>
           Find your <span aria-hidden="true">!!</span>
-          <span class="sr-only">brilliant moves — Brilliancy for chess.com and Lichess</span>
+          <span class="sr-only">brilliant moves — Brilliancy, the brilliant move finder for chess.com and Lichess</span>
         </h1>
 
         <p>
@@ -171,6 +260,15 @@
           yourself — every result shows the board, the move, and the reasons it was flagged, so
           you can judge each one on its merits. Brilliancy is not affiliated with, endorsed by,
           or connected to chess.com or Lichess.
+        </p>
+
+        <h2>Is Brilliancy free, and does it need a chess.com login?</h2>
+        <p>
+          Brilliancy is <strong>free</strong> and needs <strong>no account or login</strong> on
+          either chess.com or Lichess. It reads only the public game archives that both sites
+          publish, and the chess engine runs on your own machine inside your browser — so there
+          is no backend to sign up to, no rate limit tied to an account, and your games never
+          leave the page.
         </p>
 
         <noscript>

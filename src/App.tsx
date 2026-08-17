@@ -713,7 +713,8 @@ export function App() {
                     !!
                   </span>
                   <span className="sr-only">
-                    brilliant moves — Brilliancy for chess.com and Lichess
+                    brilliant moves — Brilliancy, the brilliant move finder for chess.com and
+                    Lichess
                   </span>
                 </h1>
                 <p className="hero-lede">

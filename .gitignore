@@ -16,9 +16,8 @@ scripts/shot-*.png
 # how anyone else gets `npm run dev` wired to the preview tooling.
 .claude/settings.local.json
 
-# NOTE: public/engine/ is deliberately NOT ignored. The 40 MB Stockfish network
-# is a build input, it never changes, and its filename is its own SHA-256 prefix
-# so it's verifiable. This is why the repo is large.
+# NOTE: public/engine/ is deliberately NOT ignored. The Stockfish build is a
+# build input and never changes; its filenames carry the release version.
 
 # Local Netlify folder
 .netlify

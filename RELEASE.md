@@ -58,9 +58,9 @@ git init && git add -A && git commit -m "Brilliancy: initial commit"
 ```
 
 `.gitignore` already covers `node_modules`, `dist`, and the screenshot output.
-Note `public/engine/` is **not** ignored — the 40 MB network file is committed on
-purpose, because the build needs it and it never changes. GitHub warns above 50 MB
-and hard-blocks at 100 MB; at 40 MB it is fine, but this is why the repo is large.
+Note `public/engine/` is **not** ignored — the 7 MB engine is committed on
+purpose, because the build needs it and it never changes. (Until December 2026 it
+was a 40 MB network file, which is why the history is large.)
 
 Then create the remote. Claude Code's safety classifier won't create it for you —
 run this yourself:
@@ -97,15 +97,27 @@ under the GPL. Linking the upstream project in a README does not discharge it.
 
 ## 3. Choose a host
 
-| Host | 40 MB NNUE file | Verdict |
+The engine is the whole bandwidth bill: every visitor who runs a scan downloads
+it once (~7 MB, about 5.6 MB compressed). On a free tier that is what runs out.
+
+| Host | 7 MB engine | Verdict |
 | --- | --- | --- |
-| **Netlify** | fine | Reads `public/_headers` directly. **Recommended.** |
-| **Vercel** | fine | Reads `vercel.json`. Equally good. |
-| Cloudflare Pages | **rejected** — 25 MiB per-file cap | Only viable if the net moves to R2. |
-| GitHub Pages | fine (100 MB/file) | Works, but bandwidth is a soft 100 GB/month and every new visitor pulls ~40 MB. |
+| **Cloudflare Pages** | fine (25 MiB/file cap) | Reads `public/_headers` and `public/_redirects`. Free tier has no bandwidth charge. **Recommended.** |
+| Vercel | fine | Reads `vercel.json`. Hobby tier is non-commercial only and has a monthly transfer allowance. |
+| Netlify | fine | Reads `public/_headers`. Free tier is 300 credits a month and the site is **paused** when they run out — which is what happened in December 2026. |
+| GitHub Pages | fine | No custom headers, so no CSP or cache headers. Not recommended. |
 
 Both config files are committed and kept in step; whichever host you pick, the
 other's config is simply ignored.
+
+### Cloudflare Pages
+
+Connect the GitHub repo in the dashboard (Workers & Pages → Create → Pages →
+Connect to Git) — framework preset **Vite**, build command `npm run build`,
+output directory `dist`. Then add `brilliancychess.com` under Custom domains.
+
+`public/_redirects` contains a rule for the old `*.netlify.app` host. On
+Cloudflare it never matches and is harmless; delete it once Netlify is gone.
 
 ### Netlify
 
@@ -143,7 +155,7 @@ Then by hand, on a phone as well as a desktop:
 - [ ] A brilliancy renders with the move circled in red.
 - [ ] "Share image" produces a PNG.
 - [ ] Reload → the engine comes from cache, not the network (this is what the
-      `immutable` cache headers are for; if it re-downloads 40 MB, they aren't
+      `immutable` cache headers are for; if it re-downloads 7 MB, they aren't
       being applied).
 
 **Done when:** headers present, no third-party origins beyond chess.com, and the
@@ -151,29 +163,17 @@ second load is fast.
 
 ---
 
-## 5. First-load weight — decide before you promote it
+## 5. First-load weight
 
-The app bundle is ~73 KB gzipped. The engine is **~40 MB**, and it is the entire
-cost of the first visit. That is acceptable for a link you send to a friend and
-punishing for a link that gets posted somewhere busy.
+The app bundle is ~100 KB gzipped. The engine is **~7 MB** (Stockfish 18 lite),
+and it downloads only when a scan is requested — not on page load — with its
+progress shown in the scan panel.
 
-Options, in the order worth trying:
-
-1. **Ship as-is.** The UI already warns "(~40 MB), then it's cached", and the
-   engine only downloads when a scan is requested — not on page load.
-2. **Drop to classical evaluation.** `USE_NNUE = false` in `src/engine/engine.ts`
-   turns off the network entirely; delete `public/engine/*.nnue` and the site
-   becomes about 600 KB of engine instead of 40 MB. The cost is real: classical
-   evaluation is weakest at judging material imbalance, which is the only
-   question this detector asks. Re-run `scripts/test-harness.mjs` afterwards —
-   the thresholds are calibrated against whichever evaluation is in use — and
-   correct every "NNUE" claim in the README and UI.
-
-   There is **no cheap middle option**: the `stockfish` npm package ships only
-   the 40 MB SF16 network and an older 46 MB one. No lite net is available here.
-3. **Move the net to object storage** (Cloudflare R2 + Pages) if bandwidth becomes
-   the constraint. Remember to add that origin to `connect-src` in both header
-   configs, or the CSP will block it.
+Until December 2026 the engine was Stockfish 16 with a separate 40 MB network.
+That was the entire cost of a first visit, and the reason a free hosting tier ran
+out. If you ever change the engine, the detector's model was fitted on engine
+evaluations: re-measure with `scripts/compare-engines.mjs` (see its header)
+before trusting the precision and recall in the README.
 
 ---
 

@@ -13,7 +13,7 @@ No backend. No login. Your games are analyzed locally — nothing leaves the pag
 | Piece | What it does |
 | --- | --- |
 | **Data** | The public [chess.com API](https://www.chess.com/news/view/published-data-api) (`api.chess.com/pub`) — profile, stats, and recent monthly game archives. CORS-enabled, so the browser calls it directly. |
-| **Engine** | Single-threaded [Stockfish 16 NNUE](https://github.com/nmrugg/stockfish.js) (WASM) in a Web Worker. No `SharedArrayBuffer`/COOP-COEP headers required. NNUE is switched on explicitly — this build defaults it *off*, and the classical evaluation it falls back to is weakest at exactly the material-imbalance judgement a sacrifice detector lives on. |
+| **Engine** | Single-threaded [Stockfish 18 lite](https://github.com/nmrugg/stockfish.js) (WASM) in a Web Worker: the small NNUE network embedded in a 7 MB `.wasm`. No `SharedArrayBuffer`/COOP-COEP headers required. Until December 2026 this was Stockfish 16 with a separate 40 MB network; `scripts/compare-engines.mjs` measures the two against each other on the labelled games. |
 | **Board** | Hand-rolled React board (no board library) so the brilliant-move highlight, arrow, and `!!` seal are fully under our control. |
 
 ### What counts as "brilliant"
@@ -88,11 +88,9 @@ npm run build    # production build into dist/
 npm run preview  # serve the production build
 ```
 
-> **Note:** the first scan downloads the Stockfish NNUE network (~40 MB) from
-> `public/engine/`, then the browser caches it permanently. It downloads when you
-> ask for a scan, not on page load. That file ships in the repo and the build,
-> which is why `dist/` and the install are large — see `USE_NNUE` in
-> [`src/engine/engine.ts`](src/engine/engine.ts) for the trade-off and how to opt out.
+> **Note:** the first scan downloads the engine (~7 MB) from `public/engine/`,
+> then the browser caches it permanently. It downloads when you ask for a scan,
+> not on page load, and the scan panel shows the download's progress.
 
 ## Verification
 
@@ -126,6 +124,6 @@ node scripts/diag-account.mjs <name> 40            # what gets flagged, with det
 ## Stack
 
 Vite · React + TypeScript · [chess.js](https://github.com/jhlywa/chess.js)
-(move generation, SAN, FEN, `attackers()` for SEE) · Stockfish 16 WASM.
+(move generation, SAN, FEN, `attackers()` for SEE) · Stockfish 18 lite WASM.
 
 Not affiliated with chess.com.

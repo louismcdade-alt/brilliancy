@@ -18,7 +18,7 @@ import { cardFileStem, deliver } from "./shareImage";
  * seconds of wall clock** and produced a file whose frame timing was whatever
  * the throttled scheduler handed out. MediaRecorder is a real-time capture: it
  * cannot go faster than the clip, it cannot go slower without the clip being
- * wrong, and it records the jank. On a phone that has just pulled down a 40 MB
+ * wrong, and it records the jank. On a phone that has just pulled down a 7 MB
  * engine that is not a trade worth making. The encoder below is deterministic —
  * it renders 33 frames as fast as the device can and the output is identical
  * every time.

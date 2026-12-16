@@ -21,7 +21,9 @@ export interface PvLine {
   move: string;
 }
 
-const ENGINE_URL = "/engine/stockfish-nnue-16-single.js";
+// The worker entry is our small wrapper, which reports the network download's
+// progress and then loads Stockfish itself (see public/engine/boot-v1.js).
+const ENGINE_URL = "/engine/boot-v1.js";
 const MATE_CP = 100000;
 
 /**
@@ -36,6 +38,14 @@ const MATE_CP = 100000;
  */
 const USE_NNUE = true;
 const NNUE_FILE = "nn-5af11540bbfe.nnue";
+/** The net's size in bytes, used only if the server sends no Content-Length. */
+const NNUE_BYTES = 40119326;
+
+/** How much of the network file has arrived, for the first-visit download. */
+export interface DownloadProgress {
+  loaded: number;
+  total: number;
+}
 
 function mateToCp(m: number): number {
   return m > 0 ? MATE_CP - m * 10 : -MATE_CP - m * 10;
@@ -51,6 +61,8 @@ class Engine {
 
   /** Whether init() has been attempted (used by UI to show a one-time loader). */
   loadStarted = false;
+
+  private downloadListeners = new Set<(p: DownloadProgress) => void>();
 
   private send(cmd: string) {
     this.worker?.postMessage(cmd);
@@ -93,7 +105,21 @@ class Engine {
     await this.waitFor((l) => l.includes("readyok"));
   }
 
-  init(): Promise<void> {
+  /**
+   * Start the engine (once; later calls share the same promise). `onDownload`
+   * hears the network download's progress, if there is one still to come — on
+   * a warm cache there isn't, and it is never called.
+   */
+  init(onDownload?: (p: DownloadProgress) => void): Promise<void> {
+    if (onDownload) {
+      this.downloadListeners.add(onDownload);
+      const done = () => this.downloadListeners.delete(onDownload);
+      this.start().then(done, done);
+    }
+    return this.start();
+  }
+
+  private start(): Promise<void> {
     if (this.ready) return this.ready;
     this.loadStarted = true;
     this.ready = new Promise<void>((resolve, reject) => {
@@ -104,6 +130,12 @@ class Engine {
         return;
       }
       this.worker.onmessage = (e: MessageEvent) => {
+        if (e.data && e.data.type === "net-progress") {
+          const total = e.data.total || NNUE_BYTES;
+          const p = { loaded: Math.min(e.data.loaded, total), total };
+          for (const fn of this.downloadListeners) fn(p);
+          return;
+        }
         const line: string =
           typeof e.data === "string" ? e.data : (e.data && e.data.data) || "";
         for (const fn of this.listeners) fn(line);

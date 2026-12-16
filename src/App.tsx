@@ -4,6 +4,7 @@ import { SOURCE_LABEL } from "./types";
 import * as chesscom from "./api/chesscom";
 import * as lichess from "./api/lichess";
 import { engine } from "./engine/engine";
+import type { DownloadProgress } from "./engine/engine";
 import { scanGame } from "./engine/brilliancy";
 import type { Candidate, NearMiss } from "./engine/brilliancy";
 import { brilliancyScore, SCORE_CUT } from "./engine/score";
@@ -68,6 +69,11 @@ const SCOPES = [
  * never reach the engine — so this is a rough middle rather than a promise.
  */
 const GAMES_PER_MINUTE = 50;
+
+/** Bytes as whole megabytes, for the engine download line ("12 of 38 MB"). */
+function mb(bytes: number): string {
+  return String(Math.round(bytes / (1024 * 1024)));
+}
 
 function estimate(games: number): string {
   if (games < GAMES_PER_MINUTE) return "under a minute";
@@ -162,6 +168,9 @@ export function App() {
   const [scanState, setScanState] = useState<"idle" | "running" | "done">("idle");
   const [progress, setProgress] = useState({ done: 0, total: 0 });
   const [engineWarming, setEngineWarming] = useState(false);
+  // Bytes of the engine's network downloaded so far, while it is downloading.
+  // Null when there is no download to show (a warm cache, or not started).
+  const [netDownload, setNetDownload] = useState<DownloadProgress | null>(null);
   const [scanError, setScanError] = useState<string | null>(null);
   /**
    * Did the games request FAIL, as opposed to returning nothing?
@@ -507,15 +516,26 @@ export function App() {
     setNearMisses([]);
     setProgress({ done: 0, total: toScan.length });
     setEngineWarming(true);
+    setNetDownload(null);
 
     try {
-      await engine.init();
+      // Re-render only when the whole-percent figure moves: the body arrives in
+      // hundreds of small chunks, and a state update per chunk is wasted work.
+      let shown = -1;
+      await engine.init((p) => {
+        const pct = Math.floor((p.loaded / p.total) * 100);
+        if (pct === shown) return;
+        shown = pct;
+        setNetDownload(p);
+      });
     } catch {
+      setNetDownload(null);
       setEngineWarming(false);
       setScanState("idle");
       setScanError("The chess engine couldn't start in this browser. Try Chrome or Firefox.");
       return;
     }
+    setNetDownload(null);
     setEngineWarming(false);
 
     // `scanned` counts games actually reached, so a cancelled scan reports the
@@ -946,7 +966,9 @@ export function App() {
                           no progress to report, so it must say what it's waiting
                           on — otherwise it reads as a hang. */}
                       {engineWarming
-                        ? "Loading the engine — first time only, then it's cached…"
+                        ? netDownload && netDownload.loaded < netDownload.total
+                          ? `Downloading the engine — ${mb(netDownload.loaded)} of ${mb(netDownload.total)} MB`
+                          : "Loading the engine — first time only, then it's cached…"
                         : `Analyzing game ${progress.done} of ${progress.total}`}
                     </strong>
                     <button className="btn btn-ghost" style={{ marginLeft: "auto" }} onClick={stopScan}>
@@ -957,26 +979,54 @@ export function App() {
                     {/* aria-valuetext rather than bare numbers: "142 of 250
                         games analysed" is what the bar means, and a screen
                         reader left to itself would announce a bare percentage. */}
-                    <div
-                      className="progress-track"
-                      role="progressbar"
-                      aria-label="Scan progress"
-                      aria-valuemin={0}
-                      aria-valuemax={progress.total}
-                      aria-valuenow={progress.done}
-                      aria-valuetext={`${progress.done} of ${progress.total} games analysed`}
-                    >
-                      <div
-                        className="progress-fill"
-                        style={{
-                          width: `${progress.total ? (progress.done / progress.total) * 100 : 5}%`,
-                        }}
-                      />
-                    </div>
-                    <div className="progress-meta">
-                      <span>{brilliancies.length} found so far</span>
-                      <span>{progress.total ? Math.round((progress.done / progress.total) * 100) : 0}%</span>
-                    </div>
+                    {/* While the net downloads, the bar tracks the download:
+                        a bar parked at 5% for a minute looks like a hang, which
+                        is the thing this whole display exists to prevent. */}
+                    {engineWarming && netDownload ? (
+                      <>
+                        <div
+                          className="progress-track"
+                          role="progressbar"
+                          aria-label="Engine download"
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-valuenow={Math.round((netDownload.loaded / netDownload.total) * 100)}
+                          aria-valuetext={`${mb(netDownload.loaded)} of ${mb(netDownload.total)} megabytes downloaded`}
+                        >
+                          <div
+                            className="progress-fill"
+                            style={{ width: `${(netDownload.loaded / netDownload.total) * 100}%` }}
+                          />
+                        </div>
+                        <div className="progress-meta">
+                          <span>Downloaded once, then cached</span>
+                          <span>{Math.round((netDownload.loaded / netDownload.total) * 100)}%</span>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div
+                          className="progress-track"
+                          role="progressbar"
+                          aria-label="Scan progress"
+                          aria-valuemin={0}
+                          aria-valuemax={progress.total}
+                          aria-valuenow={progress.done}
+                          aria-valuetext={`${progress.done} of ${progress.total} games analysed`}
+                        >
+                          <div
+                            className="progress-fill"
+                            style={{
+                              width: `${progress.total ? (progress.done / progress.total) * 100 : 5}%`,
+                            }}
+                          />
+                        </div>
+                        <div className="progress-meta">
+                          <span>{brilliancies.length} found so far</span>
+                          <span>{progress.total ? Math.round((progress.done / progress.total) * 100) : 0}%</span>
+                        </div>
+                      </>
+                    )}
                   </div>
                 </div>
               )}

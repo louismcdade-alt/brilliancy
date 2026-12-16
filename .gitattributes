@@ -11,7 +11,7 @@
 *.jpg    binary
 *.ico    binary
 
-# The Stockfish network is 40 MB of weights. Marking it as generated keeps it out
+# The Stockfish engine is 7 MB of WebAssembly and weights. Marking it as generated keeps it out
 # of language statistics and collapses it in pull-request diffs.
 public/engine/*.nnue linguist-generated=true
 public/engine/*.wasm linguist-generated=true

@@ -193,7 +193,7 @@ for (const p of plan) {
 // engine issues `ucinewgame` before every search — so running N pages against
 // the same dev server is a pure throughput win with identical output.
 //
-// Not 16 workers: each page loads its own copy of the 40 MB network and competes
+// Not 16 workers: each page loads its own copy of the engine and its network and competes
 // for the same cores, so the last few add memory pressure rather than speed.
 // Default 6, override with --workers.
 const WORKERS = Math.max(1, Math.min(flag("workers", 6), 16));

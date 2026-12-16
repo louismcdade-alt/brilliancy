@@ -64,13 +64,17 @@ const SCOPES = [
 ];
 
 /**
- * Measured, not guessed: 120 games in 2m08s on a laptop, so ~56/minute. Cost
- * tracks the number of *sacrifice candidates* rather than games — quiet games
- * never reach the engine — so this is a rough middle rather than a promise.
+ * Measured, not guessed. On Stockfish 16 a laptop did 120 games in 2m08s, so
+ * ~56/minute, and this was 50. Stockfish 18 lite scanned the 300 labelled
+ * fixtures six times faster on the same machine (945s -> 157s, see
+ * scripts/compare-engines.txt), which would put that laptop near 300/minute;
+ * 200 leaves room for phones. Cost tracks the number of *sacrifice candidates*
+ * rather than games — quiet games never reach the engine — so this is a rough
+ * middle rather than a promise.
  */
-const GAMES_PER_MINUTE = 50;
+const GAMES_PER_MINUTE = 200;
 
-/** Bytes as whole megabytes, for the engine download line ("12 of 38 MB"). */
+/** Bytes as whole megabytes, for the engine download line ("3 of 7 MB"). */
 function mb(bytes: number): string {
   return String(Math.round(bytes / (1024 * 1024)));
 }
@@ -876,8 +880,8 @@ export function App() {
                       </h3>
                       <p>
                         Runs a chess engine in your browser over every move you played. Nothing
-                        leaves this page. The first scan downloads the engine and its
-                        neural network (~40&nbsp;MB); after that it's cached and instant.
+                        leaves this page. The first scan downloads the engine
+                        (~7&nbsp;MB); after that it's cached and instant.
                       </p>
                     </div>
                     <button
@@ -962,9 +966,9 @@ export function App() {
                   <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                     <span className="spinner" />
                     <strong style={{ color: "var(--text-hi)" }}>
-                      {/* On a cold cache this step is a 40 MB network download with
-                          no progress to report, so it must say what it's waiting
-                          on — otherwise it reads as a hang. */}
+                      {/* On a cold cache this step is the engine download, so it
+                          must say what it's waiting on — otherwise it reads as
+                          a hang. */}
                       {engineWarming
                         ? netDownload && netDownload.loaded < netDownload.total
                           ? `Downloading the engine — ${mb(netDownload.loaded)} of ${mb(netDownload.total)} MB`
@@ -1128,7 +1132,7 @@ export function App() {
           <p className="footer-line footer-legal">
             Engine:{" "}
             <a href="https://github.com/official-stockfish/Stockfish" target="_blank" rel="noreferrer">
-              Stockfish 16
+              Stockfish 18
             </a>{" "}
             (
             <a href="/licenses/GPL-3.0.txt" target="_blank" rel="noreferrer">

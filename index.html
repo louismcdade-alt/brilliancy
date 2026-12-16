@@ -93,7 +93,7 @@
         "description": "Finds the brilliant moves in your chess.com and Lichess games by running a chess engine locally in the browser.",
         "featureList": [
           "Finds brilliant moves (!!) in chess.com and Lichess games",
-          "Runs Stockfish 16 NNUE locally in the browser",
+          "Runs Stockfish 18 locally in the browser",
           "No account, no login, no backend — nothing leaves the page"
         ],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
@@ -136,7 +136,7 @@
             "name": "How does Brilliancy find brilliant moves?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every move you played is checked for whether it puts material on offer, using a static exchange evaluation. Moves that pass are handed to Stockfish 16, compiled to WebAssembly and running in a background thread in your browser, which is asked three things: is the position still good after the sacrifice, how much better is it than the best quiet alternative, and how much better does the move look at depth than it does at a glance. A small learned model weighs those answers together."
+              "text": "Every move you played is checked for whether it puts material on offer, using a static exchange evaluation. Moves that pass are handed to Stockfish 18, compiled to WebAssembly and running in a background thread in your browser, which is asked three things: is the position still good after the sacrifice, how much better is it than the best quiet alternative, and how much better does the move look at depth than it does at a glance. A small learned model weighs those answers together."
             }
           },
           {
@@ -244,7 +244,7 @@
           Every move you played is checked for whether it puts material on offer, using a
           static exchange evaluation — so a piece that merely looks loose does not count, and
           neither does a capture that wins material outright. Moves that pass are handed to
-          <strong>Stockfish 16</strong>, compiled to WebAssembly and running in a background
+          <strong>Stockfish 18</strong>, compiled to WebAssembly and running in a background
           thread in your browser, which is asked three things: is the position still good after
           the sacrifice, how much better is it than the best quiet alternative, and how much
           better does the move look at depth than it does at a glance. A small learned model

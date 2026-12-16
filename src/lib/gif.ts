@@ -6,7 +6,7 @@
  *
  *   gif.js / gifenc / omggif  — the smallest credible off-the-shelf encoder is
  *       ~20 kB min+gz, which is a real tax on a bundle whose whole selling point
- *       is that it ships four runtime dependencies and defers a 40 MB engine.
+ *       is that it ships four runtime dependencies and defers a 7 MB engine.
  *       gif.js additionally wants a separate worker script fetched at runtime,
  *       which means another file in /public and another CSP surface.
  *

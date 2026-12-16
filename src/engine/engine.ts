@@ -1,6 +1,6 @@
 /**
- * Thin UCI wrapper around the single-threaded Stockfish 16 WASM build that ships
- * in /public/engine. The engine runs in a Web Worker; calls are serialized so we
+ * Thin UCI wrapper around the single-threaded Stockfish 18 "lite" WASM build that
+ * ships in /public/engine. The engine runs in a Web Worker; calls are serialized so we
  * only ever have one search in flight.
  */
 
@@ -21,27 +21,27 @@ export interface PvLine {
   move: string;
 }
 
-// The worker entry is our small wrapper, which reports the network download's
-// progress and then loads Stockfish itself (see public/engine/boot-v1.js).
-const ENGINE_URL = "/engine/boot-v1.js";
+/**
+ * Stockfish 18, lite, single-threaded (nmrugg/stockfish.js).
+ *
+ * "Lite" means the small NNUE network, embedded in the .wasm: 7.3 MB in all,
+ * where Stockfish 16 here was a 0.6 MB engine plus a separate 40 MB network.
+ * The engine is weaker in the abstract, but this site searches to depth 14 on
+ * one-move questions ("is this sacrifice sound?"), well inside what the small
+ * net handles, and a 40 MB first download was costing both hosting bandwidth
+ * and visitors who gave up on a phone. The detector's model was fitted on
+ * Stockfish 16 evaluations: if this engine changes, re-measure with
+ * scripts/compare-engines.mjs before trusting the numbers in the README.
+ *
+ * The filename carries the version, which is what makes /engine/* safe to
+ * serve immutable for a year (public/_headers, vercel.json).
+ */
+const ENGINE_URL = "/engine/stockfish-18-lite-single.js";
+/** The .wasm's size, used only if the loader reports no total. */
+const WASM_BYTES = 7295411;
 const MATE_CP = 100000;
 
-/**
- * Whether to run the NNUE network rather than Stockfish's classical evaluation.
- *
- * This build defaults `Use NNUE` to false, which is a trap: the project ships a
- * 40 MB network, calls itself "Stockfish 16 NNUE" everywhere, and then evaluates
- * every position with the hand-crafted classical eval instead — the net is never
- * so much as requested. Whichever way this flag is set, set it deliberately, and
- * re-run scripts/test-harness.mjs afterwards: the detector's thresholds are
- * calibrated against whichever evaluation is actually in use.
- */
-const USE_NNUE = true;
-const NNUE_FILE = "nn-5af11540bbfe.nnue";
-/** The net's size in bytes, used only if the server sends no Content-Length. */
-const NNUE_BYTES = 40119326;
-
-/** How much of the network file has arrived, for the first-visit download. */
+/** How much of the engine has arrived, for the first-visit download. */
 export interface DownloadProgress {
   loaded: number;
   total: number;
@@ -129,13 +129,17 @@ class Engine {
         reject(new Error("Could not start the chess engine in this browser."));
         return;
       }
+      // The loader reports its own download progress to a port we hand it
+      // (stockfish.js's `progressPort`). On a warm cache it reports little or
+      // nothing, and the UI simply never shows a download.
+      const channel = new MessageChannel();
+      channel.port1.onmessage = (e: MessageEvent) => {
+        const total = Number(e.data?.total) || WASM_BYTES;
+        const p = { loaded: Math.min(Number(e.data?.loaded) || 0, total), total };
+        for (const fn of this.downloadListeners) fn(p);
+      };
+      this.worker.postMessage({ progressPort: channel.port2 }, [channel.port2]);
       this.worker.onmessage = (e: MessageEvent) => {
-        if (e.data && e.data.type === "net-progress") {
-          const total = e.data.total || NNUE_BYTES;
-          const p = { loaded: Math.min(e.data.loaded, total), total };
-          for (const fn of this.downloadListeners) fn(p);
-          return;
-        }
         const line: string =
           typeof e.data === "string" ? e.data : (e.data && e.data.data) || "";
         for (const fn of this.listeners) fn(line);
@@ -143,23 +147,14 @@ class Engine {
       this.worker.onerror = () => reject(new Error("The chess engine failed to load."));
 
       this.send("uci");
-      this.waitFor((l) => l.includes("uciok"))
+      // uciok arrives only once the .wasm has downloaded and compiled, so on a
+      // cold cache and a slow phone connection this wait is the download.
+      this.waitFor((l) => l.includes("uciok"), 180000)
         .then(() => {
           this.send("setoption name Hash value 64");
           this.send("setoption name UCI_AnalyseMode value true");
-          // This build ships with `Use NNUE` defaulting to FALSE, so without this
-          // line Stockfish runs its hand-crafted classical evaluation and the
-          // 40 MB network sitting in /engine is never even requested. Turning it
-          // on costs that download once per visitor, and buys the evaluation the
-          // whole detector is calibrated against.
-          if (USE_NNUE) {
-            this.send("setoption name Use NNUE value true");
-            this.send("setoption name EvalFile value " + NNUE_FILE);
-          }
           this.send("isready");
-          // Loading the net is a 40 MB fetch, so this readyok can be slow on a
-          // cold cache — well past the default 20s.
-          return this.waitFor((l) => l.includes("readyok"), USE_NNUE ? 180000 : 20000);
+          return this.waitFor((l) => l.includes("readyok"));
         })
         .then(() => resolve())
         .catch(reject);

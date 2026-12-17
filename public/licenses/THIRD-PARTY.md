@@ -14,7 +14,9 @@ compliance.
 
 Upstream engine: <https://github.com/official-stockfish/Stockfish>
 WebAssembly build: <https://github.com/nmrugg/stockfish.js>, release 18.0.8
-(npm `stockfish@18.0.8`, files copied unmodified from its `bin/` directory).
+(npm `stockfish@18.0.8`, files copied unmodified from its `bin/` directory;
+the package is not a dependency of this project — to update the engine,
+`npm pack stockfish@<version>` and copy the two `-lite-single` files over).
 
 The "lite" build embeds Stockfish's small NNUE network (by Linmiao Xu, credited
 in the `.js` header) inside the `.wasm`, so there is no separate network file.

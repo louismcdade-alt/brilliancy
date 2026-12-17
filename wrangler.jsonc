@@ -1,0 +1,15 @@
+// Cloudflare Workers config: the site is served as static assets, with no
+// Worker script at all. `npx wrangler deploy` (Cloudflare's build pipeline
+// runs it after `npm run build`) reads this instead of trying to generate a
+// config itself, which it can only do for Vite 6 and up.
+//
+// `name` must match the Worker's name in the Cloudflare dashboard.
+// Security and cache headers come from public/_headers, which Cloudflare
+// applies to static assets the same way Netlify did.
+{
+  "name": "brilliancy",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

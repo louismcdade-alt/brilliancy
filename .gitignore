@@ -42,3 +42,6 @@ scripts/dataset-multi.csv
 
 # Cached chess.com monthly archives (immutable months only; regenerable)
 scripts/.cache/
+
+# Wrangler (Cloudflare) local dev state
+.wrangler/

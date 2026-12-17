@@ -102,7 +102,7 @@ it once (~7 MB, about 5.6 MB compressed). On a free tier that is what runs out.
 
 | Host | 7 MB engine | Verdict |
 | --- | --- | --- |
-| **Cloudflare Pages** | fine (25 MiB/file cap) | Reads `public/_headers` and `public/_redirects`. Free tier has no bandwidth charge. **Recommended.** |
+| **Cloudflare** | fine (25 MiB/file cap) | Reads `public/_headers` and `wrangler.jsonc`. Free tier has no bandwidth charge for static assets. **Recommended.** |
 | Vercel | fine | Reads `vercel.json`. Hobby tier is non-commercial only and has a monthly transfer allowance. |
 | Netlify | fine | Reads `public/_headers`. Free tier is 300 credits a month and the site is **paused** when they run out — which is what happened in December 2026. |
 | GitHub Pages | fine | No custom headers, so no CSP or cache headers. Not recommended. |
@@ -110,14 +110,17 @@ it once (~7 MB, about 5.6 MB compressed). On a free tier that is what runs out.
 Both config files are committed and kept in step; whichever host you pick, the
 other's config is simply ignored.
 
-### Cloudflare Pages
+### Cloudflare (Workers & Pages)
 
-Connect the GitHub repo in the dashboard (Workers & Pages → Create → Pages →
-Connect to Git) — framework preset **Vite**, build command `npm run build`,
-output directory `dist`. Then add `brilliancychess.com` under Custom domains.
+In the dashboard: Workers & Pages → Create → import the GitHub repo. Cloudflare
+now creates a **Worker** serving static assets rather than a classic Pages
+project. Build command `npm run build`; deploy command `npx wrangler deploy`
+(the default). `wrangler.jsonc` in the repo tells it to serve `dist/`; its
+`name` must match the Worker's name in the dashboard. Then add
+`brilliancychess.com` under the Worker's Domains tab.
 
-`public/_redirects` contains a rule for the old `*.netlify.app` host. On
-Cloudflare it never matches and is harmless; delete it once Netlify is gone.
+Without `wrangler.jsonc`, the deploy step tries to generate a config itself and
+fails on this project, because that only works with Vite 6 and up.
 
 ### Netlify
 

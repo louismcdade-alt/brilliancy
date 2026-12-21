@@ -34,7 +34,7 @@ console.log(`✓ hero board rendered: ${pieceCount} pieces, seal="${sealText}"`)
 await page.screenshot({ path: "scripts/shot-hero.png" });
 
 // --- engine smoke: boot the worker and run one search ---
-console.log("→ booting Stockfish worker (first run downloads ~40MB net)…");
+console.log("→ booting Stockfish worker (first run downloads the ~7 MB engine)…");
 const engine = await page.evaluate(async () => {
   return await new Promise((resolve) => {
     const lines = [];
@@ -47,7 +47,7 @@ const engine = await page.evaluate(async () => {
     };
     let w;
     try {
-      w = new Worker("/engine/stockfish-nnue-16-single.js");
+      w = new Worker("/engine/stockfish-18-lite-single.js");
     } catch (e) {
       finish(false, "ctor: " + e.message);
       return;

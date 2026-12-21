@@ -7,18 +7,19 @@ compliance.
 
 ---
 
-## Stockfish 16 (NNUE) — GPL-3.0-or-later
+## Stockfish 18 (lite) — GPL-3.0-or-later
 
-- `public/engine/stockfish-nnue-16-single.js`
-- `public/engine/stockfish-nnue-16-single.wasm`
-- `public/engine/nn-5af11540bbfe.nnue`
+- `public/engine/stockfish-18-lite-single.js`
+- `public/engine/stockfish-18-lite-single.wasm`
 
 Upstream engine: <https://github.com/official-stockfish/Stockfish>
-WebAssembly build: <https://github.com/nmrugg/stockfish.js>
+WebAssembly build: <https://github.com/nmrugg/stockfish.js>, release 18.0.8
+(npm `stockfish@18.0.8`, files copied unmodified from its `bin/` directory;
+the package is not a dependency of this project — to update the engine,
+`npm pack stockfish@<version>` and copy the two `-lite-single` files over).
 
-The neural network file is the official one: Stockfish names its networks after
-their own content hash, and `sha256(nn-5af11540bbfe.nnue)` begins `5af11540bbfe`,
-so the filename is a self-verifying integrity check.
+The "lite" build embeds Stockfish's small NNUE network (by Linmiao Xu, credited
+in the `.js` header) inside the `.wasm`, so there is no separate network file.
 
 **What GPL-3.0 requires of us.** Every visitor receives a compiled Stockfish
 build, which makes us a distributor. We must:

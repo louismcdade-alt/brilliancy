@@ -1,5 +1,9 @@
 # Detector audit — 11 September 2026
 
+> Since December 2026 the site runs Stockfish 18 lite with a cut of 0.75 (see
+> `src/engine/score.ts` and `scripts/compare-engines.mjs`). The numbers below are
+> for the Stockfish 16 build this audit measured.
+
 ## What was audited
 
 The shipping `scanGame` implementation with the bundled Stockfish 16 NNUE,

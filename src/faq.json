@@ -7,7 +7,7 @@
   {
     "id": "how-it-works",
     "question": "How does Brilliancy find brilliant moves?",
-    "answer": "Enter a chess.com or Lichess username, load the public games, and start a scan. Brilliancy checks your moves for material sacrifices and uses Stockfish 16 in your browser to evaluate the candidates. A learned model combines engine signals to flag promising moves. Open a result to review the position and the reasons it was flagged. You can also analyse one supported game link."
+    "answer": "Enter a chess.com or Lichess username, load the public games, and start a scan. Brilliancy checks your moves for material sacrifices and uses Stockfish 18 in your browser to evaluate the candidates. A learned model combines engine signals to flag promising moves. Open a result to review the position and the reasons it was flagged. You can also analyse one supported game link."
   },
   {
     "id": "game-review",

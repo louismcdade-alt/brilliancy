@@ -1,0 +1,30 @@
+stockfish16: 300 games, 945s scanning
+stockfish18-lite-cut075: 300 games, 157s scanning
+
+── fit ──
+stockfish16                  TP   4  FN   1  FP   2   P  66.7%   R  80.0%
+stockfish18-lite-cut075      TP   4  FN   1  FP   0   P 100.0%   R  80.0%
+── test ──
+stockfish16                  TP   1  FN   3  FP   3   P  25.0%   R  25.0%
+stockfish18-lite-cut075      TP   1  FN   3  FP   3   P  25.0%   R  25.0%
+── guard ──
+stockfish16                  TP   9  FN   0  FP   0   P 100.0%   R 100.0%
+stockfish18-lite-cut075      TP   9  FN   0  FP   1   P  90.0%   R 100.0%
+── fit+test+guard ──
+stockfish16                  TP  14  FN   4  FP   5   P  73.7%   R  77.8%
+stockfish18-lite-cut075      TP  14  FN   4  FP   4   P  77.8%   R  77.8%
+
+agreement: 16 flagged by both, 3 only by stockfish16, 2 only by stockfish18-lite-cut075
+  only stockfish16: vs GayFroge — no brilliancy (chess.com)  10 Ng4
+  only stockfish16: vs evaswifeandshanice — no brilliancy (chess.com)  14 Nc2+
+  only stockfish16: vs ibrahimmbaaayeh — no brilliancy (chess.com)  21 Na1+
+  only stockfish18-lite-cut075: vs tyo6k — no brilliancy (chess.com)  22 Nc4
+  only stockfish18-lite-cut075: vs kamagar1910 — 1 brilliancy (chess.com)  19 Rxd6
+
+re-cut for stockfish18-lite-cut075, chosen on FIT by F1: 0.746 (ran at 0.75)
+stockfish18-lite-cut075 @ shipped fit TP   4  FN   1  FP   0   P 100.0%   R  80.0%
+stockfish18-lite-cut075 @ re-cut  fit TP   4  FN   1  FP   0   P 100.0%   R  80.0%
+stockfish18-lite-cut075 @ shipped test TP   1  FN   3  FP   3   P  25.0%   R  25.0%
+stockfish18-lite-cut075 @ re-cut  test TP   1  FN   3  FP   4   P  20.0%   R  25.0%
+stockfish18-lite-cut075 @ shipped guard TP   9  FN   0  FP   1   P  90.0%   R 100.0%
+stockfish18-lite-cut075 @ re-cut  guard TP   9  FN   0  FP   1   P  90.0%   R 100.0%

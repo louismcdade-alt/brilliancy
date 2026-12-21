@@ -102,5 +102,21 @@ export function brilliancyScore(c: Candidate): number {
   return 1 / (1 + Math.exp(-sum));
 }
 
-/** The shipping threshold stored in the model artifact; see docs/detector-audit.md. */
+/**
+ * The decision threshold.
+ *
+ * The trees were fitted on Stockfish 16 evaluations, where the cut was 0.61.
+ * The site now runs Stockfish 18 lite, which scores every candidate somewhat
+ * higher — real brilliancies and false ones alike (the lowest labelled
+ * brilliancy moved from 0.61 to 0.77). Leaving the cut at 0.61 kept recall and
+ * let in more false flags; 0.75 was chosen on the fit half of the labelled
+ * fixtures and, across all 300, finds the same 14 of 18 labelled moves with 4
+ * false flags against Stockfish 16's 5. See scripts/compare-engines.mjs.
+ *
+ * fit-final-model.mjs writes its own `cut`; if the model is ever refitted on
+ * Stockfish 18 evaluations, re-choose this from that run, not from here.
+ *
+ * docs/detector-audit.md audits the Stockfish 16 build at the old 0.61
+ * cut, so its numbers predate this change.
+ */
 export const SCORE_CUT = model.cut;

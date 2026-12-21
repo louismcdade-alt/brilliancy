@@ -31,9 +31,9 @@
   Cross-Origin-Opener-Policy: same-origin
   X-Frame-Options: DENY
 
-# The engine is ~40 MB and immutable — its filename contains its own hash, so it
-# can be cached hard. Getting this wrong is the difference between a one-time
-# download and a 40 MB hit on every visit.
+# The engine is ~7 MB and immutable — its filename contains its own version, so
+# it can be cached hard. Getting this wrong is the difference between a one-time
+# download and a 7 MB hit on every visit. A new engine gets a new filename.
 /engine/*
   Cache-Control: public, max-age=31536000, immutable
 

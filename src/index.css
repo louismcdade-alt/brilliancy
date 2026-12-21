@@ -1872,10 +1872,13 @@ kbd {
   gap: 12px;
 }
 
+/* Balanced, so a phone breaks "Downloading the engine — 1 of 7 MB" between
+   phrases rather than stranding "of 7 MB" from its number. */
 .scan-live-title {
   color: var(--text-hi);
   font-weight: 600;
   font-size: 17px;
+  text-wrap: balance;
 }
 
 .scan-live-head .btn { margin-left: auto; }

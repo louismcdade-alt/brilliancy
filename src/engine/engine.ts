@@ -10,6 +10,8 @@ export interface EvalResult {
   /** Mate distance (signed) if the position is a forced mate, else null. */
   mate: number | null;
   bestMove: string;
+  /** Legal principal variation in UCI notation, for the interactive explanation. */
+  pv: string[];
 }
 
 /** One principal variation from a MultiPV search (best line = index 0). */
@@ -136,15 +138,18 @@ class Engine {
   }
 
   /** Analyze a single position to a fixed depth. Serialized behind prior calls. */
-  analyze(fen: string, depth = 14): Promise<EvalResult> {
+  analyze(fen: string, depth = 14, searchMoves?: readonly string[]): Promise<EvalResult> {
     const run = async (): Promise<EvalResult> => {
       await this.init();
       await this.freshSearch();
       return new Promise<EvalResult>((resolve) => {
         let cp = 0;
         let mate: number | null = null;
+        let pv: string[] = [];
         const onLine = (line: Line) => {
           if (line.startsWith("info") && line.includes(" score ")) {
+            const variation = line.match(/ pv (.+)$/);
+            if (variation) pv = variation[1].trim().split(/\s+/);
             const mm = line.match(/score mate (-?\d+)/);
             const cm = line.match(/score cp (-?\d+)/);
             if (mm) {
@@ -156,13 +161,13 @@ class Engine {
             }
           } else if (line.startsWith("bestmove")) {
             this.listeners.delete(onLine);
-            resolve({ cp, mate, bestMove: line.split(/\s+/)[1] ?? "" });
+            resolve({ cp, mate, bestMove: line.split(/\s+/)[1] ?? "", pv });
           }
         };
         this.listeners.add(onLine);
         this.send("setoption name MultiPV value 1"); // undo any prior MultiPV search
         this.send("position fen " + fen);
-        this.send("go depth " + depth);
+        this.send("go depth " + depth + (searchMoves?.length ? " searchmoves " + searchMoves.join(" ") : ""));
       });
     };
     // serialize

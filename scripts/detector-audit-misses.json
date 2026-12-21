@@ -1,0 +1,42 @@
+[
+  {
+    "name": "vs Wonky6 — 1 brilliancy (chess.com)",
+    "move": "14.fxe5",
+    "offered": {
+      "value": 0,
+      "square": null
+    },
+    "fenBefore": "r1bq1rk1/ppp3b1/4pp2/3pPn1p/4P1p1/2PB2B1/PPQN1PPP/R4RK1 b - - 0 14",
+    "fenAfter": "r1bq1rk1/ppp3b1/4p3/3ppn1p/4P1p1/2PB2B1/PPQN1PPP/R4RK1 w - - 0 15"
+  },
+  {
+    "name": "vs Hilltopper00 — 1 brilliancy (chess.com)",
+    "move": "23.Rhd1",
+    "offered": {
+      "value": 1,
+      "square": "h2"
+    },
+    "fenBefore": "r1k2r2/pb2nB1p/2p1N1p1/1p2qpQ1/8/8/P4KPP/R6R w - - 1 23",
+    "fenAfter": "r1k2r2/pb2nB1p/2p1N1p1/1p2qpQ1/8/8/P4KPP/R2R4 b - - 2 23"
+  },
+  {
+    "name": "vs lucario_45 — 1 brilliancy (chess.com)",
+    "move": "7.Qxc5",
+    "offered": {
+      "value": -2.2,
+      "square": "e4"
+    },
+    "fenBefore": "rnbqkr2/pppp1ppp/8/2bQP3/2B1P3/5N2/PPP2nPP/RNB1K2R w KQq - 2 7",
+    "fenAfter": "rnbqkr2/pppp1ppp/8/2Q1P3/2B1P3/5N2/PPP2nPP/RNB1K2R b KQq - 0 7"
+  },
+  {
+    "name": "vs ahamedaboshadad — 1 brilliancy (chess.com)",
+    "move": "15.Qf7",
+    "offered": {
+      "value": 0,
+      "square": null
+    },
+    "fenBefore": "r1bk3r/pppp2p1/8/2b5/1q2P2p/NQ1PR3/PP3PPP/R1B3K1 w - - 1 15",
+    "fenAfter": "r1bk3r/pppp1Qp1/8/2b5/1q2P2p/N2PR3/PP3PPP/R1B3K1 b - - 2 15"
+  }
+]

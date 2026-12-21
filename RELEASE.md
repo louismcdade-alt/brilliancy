@@ -32,10 +32,12 @@ verify` checks *your* tree instead of silently measuring whichever server got
 Notes on the three verifiers, each of which exists because something shipped
 broken that reading the code did not catch:
 
-- **`verify:static`** — the ~470 words of crawler copy live *inside* `#root`,
-  which React empties on first render. It asserts both directions: with JS on,
-  one `<h1>` and none of the three static `<h2>`s survive; with JS off, all
-  three sections are present. Run it after **any** `index.html` change.
+- **`verify:static`** — compares the page with JavaScript on and off: one
+  `<h1>`, one FAQ section, and all four answers matching the shared content
+  and JSON-LD. The FAQ must remain available after React renders. Run it
+  after **any** `index.html` change, including against the production preview.
+  **`verify:seo`** additionally builds and checks the actual release HTML
+  and crawl assets.
 - **`verify:contrast`** — measures both themes against the ground each element
   actually sits on. Two separate bugs here were *compositions* of individually
   correct colour decisions (the `!!` at 1.16:1 in dark, coordinates at 1.25:1 in

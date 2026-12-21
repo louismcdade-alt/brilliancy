@@ -18,66 +18,42 @@ No backend. No login. Your games are analyzed locally — nothing leaves the pag
 
 ### What counts as "brilliant"
 
-chess.com's `!!` label comes from their proprietary Game Review and **is not in
-the public API**, so we approximate it. A move is flagged when all three hold:
+Brilliancy approximates chess.com's proprietary label; it does not retrieve or
+reproduce the official Game Review classification.
 
-1. **Sacrifice** — the move *newly* exposes real material (≥ ~2 pawns, i.e. an
-   exchange sac and up) to a capture sequence the opponent didn't already have.
-   This is a cheap static check ([Static Exchange Evaluation](src/engine/see.ts)),
-   so it runs on every move and pre-filters candidates — only candidates pay the
-   engine cost.
-2. **Sound** — despite the offered material, Stockfish still likes your position
-   (you're not losing after the sacrifice).
-3. **Strong** — the move is the engine's best or close to it. You don't get
-   credit for a sacrifice that also throws the game away.
-4. **Necessary** — the sacrifice must beat the best *quiet* alternative (one that
-   doesn't itself offer material) by a real margin, currently 50cp. Not "were you
-   winning anyway" but "did the fireworks actually win it". Alternatives that are
-   themselves sacrifices don't count — in Levitsky–Marshall the second-best move
-   to `23...Qg3!!` is another winning tactic, and demoting a brilliancy because a
-   *different* tactic also won misreads the rule.
-5. **Not a promotion** — the offered piece must have existed before the move. A
-   queen you made this turn and hung on the promotion square isn't material you
-   gave up; you're down nothing you had. chess.com starred none of the three in
-   our labelled set.
+The shipping detector first checks whether a move newly offers at least two
+pawns of material through legal capture sequences. In the first eight moves,
+the offer must meet the higher opening threshold. Promotions of the offered
+piece are excluded. Material already hanging is not credited to an unrelated move.
 
-Two details do most of the work. Using *legal* captures (not just "is this square
-attacked") rejects illusory sacrifices — a piece that only looks hanging because
-it's checkmate, or whose only attacker is pinned. And measuring what the move
-*newly* puts on offer, rather than what happens to be hanging afterwards, keeps
-the blame on the right move: otherwise every move played beside a loose piece is
-credited with sacrificing it, which is how a king move once got billed as a
-5-pawn sacrifice. See [`src/engine/brilliancy.ts`](src/engine/brilliancy.ts).
+Candidates are evaluated by Stockfish at depth 14, with three pre-move lines
+and a depth-6 comparison. A learned tree model combines engine evaluations,
+sacrifice structure, king pressure, and material changes in the **played**
+continuation. The shipping artifact is `src/engine/model.json`; its threshold is
+**0.61**. This score is not a calibrated probability.
 
-It's an approximation, not chess.com's exact algorithm — that's stated in the UI.
+The old sound/strong/necessary gates remain available through `useGates`, but
+**they are not the shipping decision**. A model flag does not guarantee that
+all three old gates passed. Likewise, three searched lines cannot establish
+that every possible quiet alternative is worse. Explanations distinguish these
+measurements from the actual game's outcome.
 
 ### How well does it work?
 
-Measured, not asserted. Against 17 of Louis's games where chess.com's own label
-is known, plus six classical games: **75% precision, 90% recall**. It finds
-nearly everything chess.com stars, and flags roughly one extra move for every
-three real ones.
+The previous **75% precision / 90% recall** claim described an older rule on a
+small development set. It is not a verified accuracy estimate for the current
+model and has been withdrawn.
 
-The labelled games are split into a **fit** half and a held-back **test** half
-(plus a **guard** set of confirmed positives and classical games), so a rule that
-merely describes the data it was invented on can be told apart from one that
-generalises. `node scripts/test-harness.mjs` prints all three, and reports every
-rule's effect on the held-out half specifically.
+`npm run audit:detector` evaluates the moves actually returned by `scanGame`,
+reports false positives and missed labels separately for each fixture group,
+and fails on guard regressions or execution errors. It no longer reconstructs
+the retired gate rule and calls that result "live".
 
-That split has already earned itself twice:
-
-- The `necessary` gate became a **margin** (`NECESSARY_MARGIN` in
-  [`brilliancy.ts`](src/engine/brilliancy.ts)) rather than a threshold, cutting
-  held-out false positives **7 → 2** and precision from 43% to 75%. The old rule
-  passed one sacrifice on a **three-centipawn** edge over just playing quietly.
-- A rule that looked *three-for-three* in the labels — discovered sacrifices are
-  never brilliant — turned out to cut Légal's Mate, the textbook discovered
-  sacrifice. The guard set caught it on the first run. See the note above
-  `REJECT_SHAPES`.
-
-Still unexplained: `24.Ne6`, confirmed starred by chess.com, sits at a −102cp
-margin — worse than moves chess.com declined to star. Margin is a strong signal,
-not the whole definition.
+Read [the detector audit](docs/detector-audit.md) for the measured results,
+known limitations, and reproduction commands. Existing labels and classic
+guards are development evidence, not a clean independent benchmark. A fresh,
+complete, independently labelled game sample is needed before publishing a
+current accuracy claim.
 
 ## Run it
 
@@ -96,12 +72,22 @@ npm run preview  # serve the production build
 
 ## Verification
 
+SEO content lives in `src/faq.json`: React renders it for visitors and Vite
+inserts the same answers into the initial HTML and JSON-LD. Keep the
+`seo:faq` and `seo:structured-data` markers in `index.html`.
+
+Run `npm run verify:seo` to build and check the release HTML, canonical,
+structured data and public crawl assets. With `npm run preview` running,
+point `verify:static` at its URL using `BASE_URL` to compare JavaScript-on
+and JavaScript-off content. Updating FAQ copy should also update the sitemap's
+`lastmod` to the actual content-change date.
+
 The `scripts/` folder has Playwright smoke tests (they use your installed
 Edge/Chrome — no Chromium download). With the dev server running:
 
 ```bash
 node scripts/sac-attribution.mjs  # fast: the sacrifice pre-filter, no engine (~1s)
-node scripts/test-harness.mjs     # full calibration — precision/recall on fixtures
+npm run audit:detector            # shipping-model audit on all fixtures
 node scripts/smoke.mjs            # renders hero, boots the engine, loads a profile
 node scripts/verify-detect.mjs    # runs the real detector on Légal's Mate (5.Nxe5!!)
 node scripts/verify-scan-announcement.mjs  # the live region describes the scan that just ran
@@ -129,3 +115,18 @@ Vite · React + TypeScript · [chess.js](https://github.com/jhlywa/chess.js)
 (move generation, SAN, FEN, `attackers()` for SEE) · Stockfish 16 WASM.
 
 Not affiliated with chess.com.
+### First-use improvements
+
+The homepage offers username and game-link entry, plus an instant Légal's mate
+example. A game link needs the username of the player whose moves to analyse;
+Chess.com uses that player's public archives to locate the game.
+
+Completed game replays can optionally be saved on the device (up to 50 games,
+with a storage-size cap). Turning saving off deletes them. These are snapshots,
+not a persistent detector cache: a new scan uses the current detector. Brilliant
+moves have an Explore replies view with depth-14 best defence and legal capture
+continuations, separate from the moves actually played.
+
+Run `npm run verify:improvements` with the dev server running, or set `BASE_URL`
+to a production preview. It tests the demo, direct game entry, real engine
+continuations, saved-result reload/deletion, corrupt storage and mobile width.

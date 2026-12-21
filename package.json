@@ -9,13 +9,17 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "verify:static": "node scripts/verify-static-hero.mjs",
+    "verify:improvements": "node scripts/verify-improvements.mjs",
+    "verify:seo": "npm run build && node scripts/verify-seo.mjs",
     "verify:contrast": "node scripts/verify-contrast.mjs",
     "verify:lichess": "node scripts/verify-lichess.mjs",
     "verify:single": "node scripts/verify-single-game.mjs",
     "verify:scope": "node scripts/verify-scope-cap.mjs",
     "verify:announce": "node scripts/verify-scan-announcement.mjs",
     "verify:csp": "npm run build && node scripts/csp-check.mjs",
-    "verify": "npm run verify:static && npm run verify:contrast && npm run verify:announce && npm run verify:scope && npm run verify:single && npm run verify:lichess"
+    "verify": "npm run verify:static && npm run verify:contrast && npm run verify:announce && npm run verify:scope && npm run verify:single && npm run verify:lichess",
+    "audit:detector": "node scripts/test-harness.mjs",
+    "verify:detector": "node scripts/verify-detector-explanations.mjs && node scripts/sac-attribution.mjs && node scripts/verify-model-guard.mjs"
   },
   "dependencies": {
     "chess.js": "^1.0.0",

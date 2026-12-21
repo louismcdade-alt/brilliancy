@@ -1,0 +1,7349 @@
+{
+  "generatedAt": "2026-09-11T01:58:53.463Z",
+  "depth": 14,
+  "threshold": 0.61,
+  "modelSha256": "33c5271bd6c13fb72198dcdfab6b3292b804c2e418f0733db754d49b259c7eb1",
+  "detectorSha256": "cb8c2d08c20ee7fe57bc235e2788b3008c7d14900ac79137ea98595eaab6e012",
+  "fixtureSha256": "905860fb00be7e63375b260f419b3c9fa1ef4c07ecebc81f1b1c740e496c31ef",
+  "auditFixtureSha256": "5e9143693a1284f7f5e16526a308ca7c1ce33a0876d4aff4c9cf763f551b61b6",
+  "labelsSha256": "817882a34076d4c7d955eb6a5e62bcc095d4723ef64d1960364da5e334d24375",
+  "engineWrapperSha256": "a3319d826203ab852c481149e81cb7345c047db03314a98b9eda583f3cf8d425",
+  "scope": "305 of 305 games",
+  "limitation": "Existing labels and guards were used during development/training. These measurements are regression diagnostics, not independent generalisation accuracy. Audit negatives were added for this audit and must not be used to tune the threshold.",
+  "summary": {
+    "guard": {
+      "games": 8,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "errors": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "audit": {
+      "games": 5,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "errors": 0,
+      "precision": null,
+      "recall": null
+    },
+    "fit": {
+      "games": 147,
+      "tp": 4,
+      "fp": 2,
+      "fn": 1,
+      "errors": 0,
+      "precision": 0.6666666666666666,
+      "recall": 0.8
+    },
+    "test": {
+      "games": 145,
+      "tp": 1,
+      "fp": 3,
+      "fn": 3,
+      "errors": 0,
+      "precision": 0.25,
+      "recall": 0.25
+    }
+  },
+  "games": [
+    {
+      "name": "Réti–Tartakower 1910 — 9.Qd8+!! queen sac",
+      "half": "guard",
+      "expected": [
+        "9.Qd8+"
+      ],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 9,
+          "san": "Qd8+",
+          "score": 0.9747255051871566
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 9,
+          "san": "Qd8+",
+          "score": 0.9747255051871566,
+          "playedEval": 99980,
+          "evalLoss": -10,
+          "quietAlt": 36,
+          "shape": "direct",
+          "legacyRejectedBy": null
+        }
+      ]
+    },
+    {
+      "name": "Levitsky–Marshall 1912 — 23...Qg3!! (gold coins)",
+      "half": "guard",
+      "expected": [
+        "23.Qg3"
+      ],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 23,
+          "san": "Qg3",
+          "score": 0.6638649413002186
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 23,
+          "san": "Qg3",
+          "score": 0.6638649413002186,
+          "playedEval": 541,
+          "evalLoss": -34,
+          "quietAlt": 479,
+          "shape": "direct",
+          "legacyRejectedBy": null
+        }
+      ]
+    },
+    {
+      "name": "Scholar's mate — no sacrifice (negative control)",
+      "half": "guard",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "Légal's Mate — 5.Nxe5!! (queen offer)",
+      "half": "guard",
+      "expected": [
+        "5.Nxe5"
+      ],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 5,
+          "san": "Nxe5",
+          "score": 0.8317967471318948
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 5,
+          "san": "Nxe5",
+          "score": 0.8317967471318948,
+          "playedEval": 194,
+          "evalLoss": -16,
+          "quietAlt": 136,
+          "shape": "discovered",
+          "legacyRejectedBy": null
+        }
+      ]
+    },
+    {
+      "name": "Ed. Lasker–Thomas 1912 — 11.Qxh7+!! king hunt",
+      "half": "guard",
+      "expected": [
+        "11.Qxh7+"
+      ],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 11,
+          "san": "Qxh7+",
+          "score": 0.9319904488542703
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 11,
+          "san": "Qxh7+",
+          "score": 0.9319904488542703,
+          "playedEval": 99940,
+          "evalLoss": -30,
+          "quietAlt": 50,
+          "shape": "direct",
+          "legacyRejectedBy": null
+        }
+      ]
+    },
+    {
+      "name": "Opera Game (Morphy) — 16.Qb8+!! queen sac",
+      "half": "guard",
+      "expected": [
+        "10.Nxb5",
+        "13.Rxd7",
+        "16.Qb8+"
+      ],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 10,
+          "san": "Nxb5",
+          "score": 0.9450732592010866
+        },
+        {
+          "moveNumber": 13,
+          "san": "Rxd7",
+          "score": 0.9527550733074358
+        },
+        {
+          "moveNumber": 16,
+          "san": "Qb8+",
+          "score": 0.9747255051871566
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 10,
+          "san": "Nxb5",
+          "score": 0.9450732592010866,
+          "playedEval": 332,
+          "evalLoss": -32,
+          "quietAlt": 131,
+          "shape": "direct",
+          "legacyRejectedBy": null
+        },
+        {
+          "moveNumber": 13,
+          "san": "Rxd7",
+          "score": 0.9527550733074358,
+          "playedEval": 478,
+          "evalLoss": 56,
+          "quietAlt": 356,
+          "shape": "direct",
+          "legacyRejectedBy": null
+        },
+        {
+          "moveNumber": 16,
+          "san": "Qb8+",
+          "score": 0.9747255051871566,
+          "playedEval": 99990,
+          "evalLoss": -10,
+          "quietAlt": 254,
+          "shape": "direct",
+          "legacyRejectedBy": null
+        }
+      ]
+    },
+    {
+      "name": "Unprotected queen capture loses to a knight",
+      "half": "audit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 3,
+          "san": "Qxe5+",
+          "score": 0.0005893966966125338,
+          "playedEval": -675,
+          "evalLoss": 652,
+          "quietAlt": -23,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "Early bishop offer leaves White a piece down",
+      "half": "audit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 3,
+          "san": "Bxf7+",
+          "score": 0.0008636510670457203,
+          "playedEval": -306,
+          "evalLoss": 326,
+          "quietAlt": 20,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "Routine opening exchanges are not sacrifices",
+      "half": "audit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "Quiet development has no brilliancies",
+      "half": "audit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs zeligthebutcher — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs lovebigbunda — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 31,
+          "san": "Ng8",
+          "score": 0.000744751677469095,
+          "playedEval": -99970,
+          "evalLoss": 99505,
+          "quietAlt": -465,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 33,
+          "san": "Re7",
+          "score": 0.0050946466618288855,
+          "playedEval": -99990,
+          "evalLoss": 0,
+          "quietAlt": -99990,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "Black queen offer loses to a knight",
+      "half": "audit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 3,
+          "san": "Qxe4+",
+          "score": 0.0005547784794884418,
+          "playedEval": -726,
+          "evalLoss": 518,
+          "quietAlt": -208,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs kamagar1910 — 1 brilliancy (chess.com)",
+      "half": "guard",
+      "expected": [
+        "24.Ne6"
+      ],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 24,
+          "san": "Ne6",
+          "score": 0.6152832589455083
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 7,
+          "san": "Nxe5",
+          "score": 0.0002447460999116542,
+          "playedEval": -530,
+          "evalLoss": 675,
+          "quietAlt": 145,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 19,
+          "san": "Rxd6",
+          "score": 0.5981864754877909,
+          "playedEval": 342,
+          "evalLoss": 113,
+          "quietAlt": 455,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        },
+        {
+          "moveNumber": 20,
+          "san": "Rc6",
+          "score": 0.016337733588363604,
+          "playedEval": 688,
+          "evalLoss": 506,
+          "quietAlt": 1194,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 21,
+          "san": "Rd6",
+          "score": 0.024320854795513096,
+          "playedEval": 347,
+          "evalLoss": 592,
+          "quietAlt": 939,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 24,
+          "san": "Ne6",
+          "score": 0.6152832589455083,
+          "playedEval": 256,
+          "evalLoss": 102,
+          "quietAlt": 358,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs ibrahimmbaaayeh — 1 brilliancy (chess.com)",
+      "half": "guard",
+      "expected": [
+        "16.Qxc3"
+      ],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 16,
+          "san": "Qxc3",
+          "score": 0.9065049853637374
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 13,
+          "san": "Qc3",
+          "score": 0.0002059786006351197,
+          "playedEval": -318,
+          "evalLoss": 681,
+          "quietAlt": 363,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 16,
+          "san": "Qxc3",
+          "score": 0.9065049853637374,
+          "playedEval": 326,
+          "evalLoss": -102,
+          "quietAlt": 88,
+          "shape": "direct",
+          "legacyRejectedBy": null
+        },
+        {
+          "moveNumber": 31,
+          "san": "Rc5+",
+          "score": 0.17745398477502203,
+          "playedEval": 651,
+          "evalLoss": 1,
+          "quietAlt": 648,
+          "shape": "discovered",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 48,
+          "san": "f8=Q",
+          "score": 0.000977183319905874,
+          "playedEval": -99940,
+          "evalLoss": -10,
+          "quietAlt": null,
+          "shape": "promotion",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs dredrejabar7 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 15,
+          "san": "Bxf3",
+          "score": 0.49655778413549595,
+          "playedEval": 503,
+          "evalLoss": 178,
+          "quietAlt": 681,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 35,
+          "san": "c8=Q",
+          "score": 0.0016674337720894333,
+          "playedEval": 99910,
+          "evalLoss": 70,
+          "quietAlt": 99980,
+          "shape": "promotion",
+          "legacyRejectedBy": "necessary"
+        },
+        {
+          "moveNumber": 39,
+          "san": "Kc2",
+          "score": 0.023237297409163266,
+          "playedEval": 99930,
+          "evalLoss": -10,
+          "quietAlt": null,
+          "shape": "discovered",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs Pootastic — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 32,
+          "san": "Nh6",
+          "score": 0.00019043234845075003,
+          "playedEval": -1483,
+          "evalLoss": 567,
+          "quietAlt": -916,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 34,
+          "san": "Nd8",
+          "score": 0.0003046768688076533,
+          "playedEval": -2180,
+          "evalLoss": 485,
+          "quietAlt": -1710,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 35,
+          "san": "Rf6",
+          "score": 0.0017717077650326782,
+          "playedEval": -99960,
+          "evalLoss": 40,
+          "quietAlt": -99920,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs JeveStones — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs car1i3 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs SquireSooty — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 18,
+          "san": "Nxd5",
+          "score": 0.009849020857650983,
+          "playedEval": -67,
+          "evalLoss": 331,
+          "quietAlt": 264,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 16,
+          "san": "Bg7",
+          "score": 0.028348841880465735,
+          "playedEval": 138,
+          "evalLoss": 449,
+          "quietAlt": 587,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 22,
+          "san": "Bg4",
+          "score": 0.020401745029561175,
+          "playedEval": 22,
+          "evalLoss": 606,
+          "quietAlt": 628,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 28,
+          "san": "Qf8+",
+          "score": 0.0003377659855046068,
+          "playedEval": -375,
+          "evalLoss": 100325,
+          "quietAlt": 99950,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 16,
+          "san": "Bf5",
+          "score": 0.0010022524992472357,
+          "playedEval": -221,
+          "evalLoss": 428,
+          "quietAlt": 207,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs mawellau — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 13,
+          "san": "Nd4",
+          "score": 0.0017585282677744071,
+          "playedEval": -448,
+          "evalLoss": 621,
+          "quietAlt": 173,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs soufiane123abc — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 19,
+          "san": "Bf6",
+          "score": 0.005599889902040143,
+          "playedEval": -395,
+          "evalLoss": 124,
+          "quietAlt": -271,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 18,
+          "san": "gxh8=Q+",
+          "score": 0.05010600546248123,
+          "playedEval": 247,
+          "evalLoss": 29,
+          "quietAlt": null,
+          "shape": "promotion",
+          "legacyRejectedBy": "necessary"
+        },
+        {
+          "moveNumber": 23,
+          "san": "Rxc5",
+          "score": 0.0005891014645214628,
+          "playedEval": -472,
+          "evalLoss": 1041,
+          "quietAlt": 569,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 28,
+          "san": "Bd4",
+          "score": 0.0026043641006856227,
+          "playedEval": -706,
+          "evalLoss": 36,
+          "quietAlt": -720,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 47,
+          "san": "Be6",
+          "score": 0.0007862864212634516,
+          "playedEval": -99980,
+          "evalLoss": 30,
+          "quietAlt": -99950,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 50,
+          "san": "Qh8+",
+          "score": 0.0035907744501849728,
+          "playedEval": -99950,
+          "evalLoss": 199940,
+          "quietAlt": 99990,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs SquireSooty — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 7,
+          "san": "Nc5",
+          "score": 0.00037928146196404496,
+          "playedEval": -502,
+          "evalLoss": 728,
+          "quietAlt": 226,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 14,
+          "san": "axb5",
+          "score": 0.00017884813089029888,
+          "playedEval": -1093,
+          "evalLoss": 315,
+          "quietAlt": -778,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 15,
+          "san": "Ra4",
+          "score": 0.0002771588031234446,
+          "playedEval": -1107,
+          "evalLoss": 572,
+          "quietAlt": -535,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 24,
+          "san": "Rf1",
+          "score": 0.00028257807288613383,
+          "playedEval": -1130,
+          "evalLoss": 328,
+          "quietAlt": -802,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 27,
+          "san": "Kd1",
+          "score": 0.0001176459148676754,
+          "playedEval": -99910,
+          "evalLoss": 95930,
+          "quietAlt": null,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs DAXY3 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 18,
+          "san": "Rg8",
+          "score": 0.03528535514858729,
+          "playedEval": 328,
+          "evalLoss": 632,
+          "quietAlt": 960,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs Up_6 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 10,
+          "san": "Kd7",
+          "score": 0.00014530455813082467,
+          "playedEval": -594,
+          "evalLoss": 397,
+          "quietAlt": -197,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Gehnichtzumutter123 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 4,
+          "san": "Ng8",
+          "score": 0.00441909469874096,
+          "playedEval": -701,
+          "evalLoss": 90,
+          "quietAlt": -611,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 7,
+          "san": "Qf4",
+          "score": 0.0007590621668140912,
+          "playedEval": -1367,
+          "evalLoss": 575,
+          "quietAlt": -792,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs BryleGisma — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 19,
+          "san": "Bxe7",
+          "score": 0.3915201920520225,
+          "playedEval": 566,
+          "evalLoss": 88,
+          "quietAlt": 654,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs TheGoatkieran12 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs ChesCaillou — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 15,
+          "san": "Qe3",
+          "score": 0.0002567300634669229,
+          "playedEval": -617,
+          "evalLoss": 403,
+          "quietAlt": -447,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 18,
+          "san": "Rxf3",
+          "score": 0.0069580836908579,
+          "playedEval": -693,
+          "evalLoss": -21,
+          "quietAlt": null,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 30,
+          "san": "Bb7+",
+          "score": 0.00038084048231567185,
+          "playedEval": -605,
+          "evalLoss": 220,
+          "quietAlt": -385,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 44,
+          "san": "Ne6",
+          "score": 0.0013460573726903635,
+          "playedEval": -4002,
+          "evalLoss": -95948,
+          "quietAlt": -99950,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 49,
+          "san": "e8=Q+",
+          "score": 0.0001536416625512145,
+          "playedEval": -3896,
+          "evalLoss": -96054,
+          "quietAlt": null,
+          "shape": "promotion",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs gpilarski — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 5,
+          "san": "Nxd5",
+          "score": 0.0004811722222570874,
+          "playedEval": -471,
+          "evalLoss": 352,
+          "quietAlt": -119,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 28,
+          "san": "Kb8",
+          "score": 0.00022834745248615377,
+          "playedEval": -1157,
+          "evalLoss": 456,
+          "quietAlt": -701,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs GayFroge — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [
+        "10.Ng4"
+      ],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 10,
+          "san": "Ng4",
+          "score": 0.7867112166387429
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 10,
+          "san": "Ng4",
+          "score": 0.7867112166387429,
+          "playedEval": 79,
+          "evalLoss": 129,
+          "quietAlt": 208,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs ybbbb235 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 22,
+          "san": "Qf3+",
+          "score": 0.006383324673368594,
+          "playedEval": 1746,
+          "evalLoss": 98244,
+          "quietAlt": 99990,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 36,
+          "san": "Rxh4",
+          "score": 0.5828098237850382,
+          "playedEval": 99990,
+          "evalLoss": -10,
+          "quietAlt": 99970,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs mlgnugget159 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 9,
+          "san": "Qa5",
+          "score": 0.00037825130730082435,
+          "playedEval": -425,
+          "evalLoss": 665,
+          "quietAlt": 240,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 21,
+          "san": "b1=Q",
+          "score": 0.006794115208372524,
+          "playedEval": 32,
+          "evalLoss": 289,
+          "quietAlt": 321,
+          "shape": "promotion",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 22,
+          "san": "Qxd3+",
+          "score": 0.01921980570064787,
+          "playedEval": 468,
+          "evalLoss": 1128,
+          "quietAlt": 1596,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 23,
+          "san": "Qc1+",
+          "score": 0.0005232620152045793,
+          "playedEval": -743,
+          "evalLoss": 1199,
+          "quietAlt": 456,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs akashbarha — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 16,
+          "san": "Bxf2+",
+          "score": 0.0007066847199122783,
+          "playedEval": -442,
+          "evalLoss": 750,
+          "quietAlt": 308,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 19,
+          "san": "Bd3",
+          "score": 0.006353657655807502,
+          "playedEval": -594,
+          "evalLoss": 167,
+          "quietAlt": -427,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 20,
+          "san": "Qh4",
+          "score": 0.0010279864869189872,
+          "playedEval": -911,
+          "evalLoss": 313,
+          "quietAlt": -598,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs juanpablobarresi — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 20,
+          "san": "Qh7+",
+          "score": 0.0002138457663644597,
+          "playedEval": -321,
+          "evalLoss": 1314,
+          "quietAlt": 993,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 25,
+          "san": "Bg4",
+          "score": 0.0011804440854600148,
+          "playedEval": -635,
+          "evalLoss": 690,
+          "quietAlt": 55,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs ybbbb235 — 1 brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [
+        "23.Nd4+"
+      ],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 23,
+          "san": "Nd4+",
+          "score": 0.8908452490039976
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 12,
+          "san": "Qg5",
+          "score": 0.00011400974375415885,
+          "playedEval": -525,
+          "evalLoss": 1304,
+          "quietAlt": 779,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 23,
+          "san": "Nd4+",
+          "score": 0.8908452490039976,
+          "playedEval": 596,
+          "evalLoss": 19,
+          "quietAlt": 237,
+          "shape": "direct",
+          "legacyRejectedBy": null
+        }
+      ]
+    },
+    {
+      "name": "vs evaswifeandshanice — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 3,
+          "san": "Qxh4",
+          "score": 0.0008250241234056809,
+          "playedEval": -667,
+          "evalLoss": 754,
+          "quietAlt": 87,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Adam4385 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 19,
+          "san": "Nb4",
+          "score": 0.00036625788689295403,
+          "playedEval": -548,
+          "evalLoss": 333,
+          "quietAlt": -215,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 30,
+          "san": "Qa2",
+          "score": 0.00028244197167954355,
+          "playedEval": -939,
+          "evalLoss": 521,
+          "quietAlt": -418,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 44,
+          "san": "Rg7",
+          "score": 0.003440586284457389,
+          "playedEval": -99990,
+          "evalLoss": 70,
+          "quietAlt": null,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs ralfbostrom — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs 18sieben — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs evaswifeandshanice — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [
+        "14.Nc2+"
+      ],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 14,
+          "san": "Nc2+",
+          "score": 0.7316014536081887
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 13,
+          "san": "Ne3",
+          "score": 0.042549019849981835,
+          "playedEval": 107,
+          "evalLoss": 509,
+          "quietAlt": 616,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 14,
+          "san": "Nc2+",
+          "score": 0.7316014536081887,
+          "playedEval": 521,
+          "evalLoss": 69,
+          "quietAlt": 590,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs chewin20 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 19,
+          "san": "Qe6",
+          "score": 0.00026064755413486384,
+          "playedEval": -773,
+          "evalLoss": 689,
+          "quietAlt": -84,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 23,
+          "san": "Nc6",
+          "score": 0.0028963601698814884,
+          "playedEval": -947,
+          "evalLoss": 179,
+          "quietAlt": -768,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Wonky6 — 1 brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [
+        "14.fxe5"
+      ],
+      "missing": [
+        "14.fxe5"
+      ],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 24,
+          "san": "Bf5",
+          "score": 0.004520288798022853,
+          "playedEval": -99990,
+          "evalLoss": 10,
+          "quietAlt": -99990,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Azriel_paisy — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs tumeeeeeeeeeeeeeeeeeeeee — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 10,
+          "san": "Bxd4",
+          "score": 0.0015484610523253763,
+          "playedEval": -805,
+          "evalLoss": 191,
+          "quietAlt": -614,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 27,
+          "san": "Rb7",
+          "score": 0.00031448921106118897,
+          "playedEval": -1075,
+          "evalLoss": 430,
+          "quietAlt": -645,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 28,
+          "san": "Kb8",
+          "score": 0.0001040562731525372,
+          "playedEval": -4359,
+          "evalLoss": 3268,
+          "quietAlt": -1091,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Wonky6 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 15,
+          "san": "Qe6+",
+          "score": 0.053771530745565004,
+          "playedEval": -62,
+          "evalLoss": 1026,
+          "quietAlt": 964,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs ah_cara — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 9,
+          "san": "d5",
+          "score": 0.0006369580761613031,
+          "playedEval": -639,
+          "evalLoss": 387,
+          "quietAlt": -252,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 15,
+          "san": "Rd1",
+          "score": 0.008455461123062448,
+          "playedEval": -834,
+          "evalLoss": 69,
+          "quietAlt": -765,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs belceanbeleaua — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 21,
+          "san": "Bh3",
+          "score": 0.0007815193762762681,
+          "playedEval": -623,
+          "evalLoss": 263,
+          "quietAlt": -360,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 26,
+          "san": "Rd3",
+          "score": 0.0004989731878595638,
+          "playedEval": -660,
+          "evalLoss": 212,
+          "quietAlt": -448,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 34,
+          "san": "Rxd5+",
+          "score": 0.00030542826138644076,
+          "playedEval": -99940,
+          "evalLoss": 98910,
+          "quietAlt": -1030,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 36,
+          "san": "Rd1",
+          "score": 0.001169258862731159,
+          "playedEval": -1476,
+          "evalLoss": -16,
+          "quietAlt": null,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 37,
+          "san": "Qxd1",
+          "score": 0.0015920077222561764,
+          "playedEval": -99960,
+          "evalLoss": 0,
+          "quietAlt": null,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs DannyV7402 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 16,
+          "san": "Qe3",
+          "score": 0.00024802529302323087,
+          "playedEval": -348,
+          "evalLoss": 767,
+          "quietAlt": 419,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 27,
+          "san": "Ne5",
+          "score": 0.0002143004926322606,
+          "playedEval": -99890,
+          "evalLoss": 98841,
+          "quietAlt": -1805,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs hzrs — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs arkkimedes — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 4,
+          "san": "Nh5",
+          "score": 0.00047765642983029475,
+          "playedEval": -357,
+          "evalLoss": 316,
+          "quietAlt": -41,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 10,
+          "san": "Nxd4",
+          "score": 0.0030657351205188514,
+          "playedEval": -537,
+          "evalLoss": 158,
+          "quietAlt": -379,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 15,
+          "san": "Bxb4",
+          "score": 0.002191792041429753,
+          "playedEval": -671,
+          "evalLoss": 125,
+          "quietAlt": -546,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 19,
+          "san": "Be6",
+          "score": 0.005840943066763564,
+          "playedEval": -920,
+          "evalLoss": -9,
+          "quietAlt": -987,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs juhwaipma07 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs topfourmt — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs 23kannan — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs C2poC2 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 4,
+          "san": "Nxd4",
+          "score": 0.00035740828800580907,
+          "playedEval": -443,
+          "evalLoss": 443,
+          "quietAlt": 0,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Rikil_5 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 32,
+          "san": "Nxb5",
+          "score": 0.01150703874209072,
+          "playedEval": 530,
+          "evalLoss": 632,
+          "quietAlt": 1162,
+          "shape": "discovered",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 43,
+          "san": "Nf3",
+          "score": 0.0027915214657198524,
+          "playedEval": -558,
+          "evalLoss": 10,
+          "quietAlt": -548,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 52,
+          "san": "Nf6+",
+          "score": 0.00028274203029698985,
+          "playedEval": -4452,
+          "evalLoss": -95448,
+          "quietAlt": null,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs jaiveerw — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs AlexanderLogvinenko — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 11,
+          "san": "Rxf2",
+          "score": 0.002464213862699582,
+          "playedEval": -330,
+          "evalLoss": 148,
+          "quietAlt": -182,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs ibrahimmbaaayeh — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs ibrahimmbaaayeh — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 10,
+          "san": "Bxc3+",
+          "score": 0.0035853770575084687,
+          "playedEval": -187,
+          "evalLoss": 388,
+          "quietAlt": 201,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs vehst — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 4,
+          "san": "Bb4",
+          "score": 0.0003288592757573087,
+          "playedEval": -550,
+          "evalLoss": 580,
+          "quietAlt": 30,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 8,
+          "san": "Nxe4",
+          "score": 0.0014554523745749118,
+          "playedEval": -698,
+          "evalLoss": 191,
+          "quietAlt": -507,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs ibrahimmbaaayeh — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 16,
+          "san": "Qe3+",
+          "score": 0.0008977268599925828,
+          "playedEval": -633,
+          "evalLoss": 1136,
+          "quietAlt": 503,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs NightRight1 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs ibrahimshalabya — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs fmrrmf — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 14,
+          "san": "Nxh8",
+          "score": 0.0017068540394722656,
+          "playedEval": -179,
+          "evalLoss": 497,
+          "quietAlt": 318,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 20,
+          "san": "Ng6",
+          "score": 0.0037101225348709493,
+          "playedEval": -459,
+          "evalLoss": 139,
+          "quietAlt": -320,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Coder_bhai — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 41,
+          "san": "Kd2",
+          "score": 0.0004352907460525973,
+          "playedEval": -99940,
+          "evalLoss": -20,
+          "quietAlt": null,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs eXquisiiTe — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs hzrs — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs ibrahimmbaaayeh — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 25,
+          "san": "Ne7",
+          "score": 0.0020232542321665776,
+          "playedEval": -99920,
+          "evalLoss": -10,
+          "quietAlt": -99950,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 26,
+          "san": "Rf7",
+          "score": 0.0022289730274848937,
+          "playedEval": -99970,
+          "evalLoss": 20,
+          "quietAlt": -99950,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Axbmfnsgk-A — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs LongasJr — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs talaljudy — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs zviadsturua — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs kamagar1910 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 21,
+          "san": "Ng5+",
+          "score": 0.25101194692292644,
+          "playedEval": 793,
+          "evalLoss": 22,
+          "quietAlt": 815,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs ibrahimmbaaayeh — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 7,
+          "san": "Bg5",
+          "score": 0.0005282943928709384,
+          "playedEval": -239,
+          "evalLoss": 676,
+          "quietAlt": 437,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 15,
+          "san": "Nc3",
+          "score": 0.0007542257087061152,
+          "playedEval": -364,
+          "evalLoss": 801,
+          "quietAlt": 437,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 16,
+          "san": "Qd2",
+          "score": 0.0030755322904080997,
+          "playedEval": -363,
+          "evalLoss": -22,
+          "quietAlt": -385,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Deva200443 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs librecomoelaire — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 16,
+          "san": "Qe6+",
+          "score": 0.035288976534201204,
+          "playedEval": 330,
+          "evalLoss": 541,
+          "quietAlt": 871,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs Arthemi11 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 24,
+          "san": "Rd2",
+          "score": 0.002700832706569317,
+          "playedEval": -640,
+          "evalLoss": 187,
+          "quietAlt": -453,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 25,
+          "san": "Nb4",
+          "score": 0.0033393274149945175,
+          "playedEval": -806,
+          "evalLoss": 159,
+          "quietAlt": -647,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 28,
+          "san": "Bxc2",
+          "score": 0.0009295320731265019,
+          "playedEval": -1215,
+          "evalLoss": 233,
+          "quietAlt": -982,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 38,
+          "san": "Re5",
+          "score": 0.00024629081122965406,
+          "playedEval": -99940,
+          "evalLoss": 98678,
+          "quietAlt": -1262,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs 0velen — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 26,
+          "san": "Qg1",
+          "score": 0.006224694577361072,
+          "playedEval": -99990,
+          "evalLoss": 60,
+          "quietAlt": -99930,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs ibrahimmbaaayeh — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 5,
+          "san": "Bxf7+",
+          "score": 0.003941648206953141,
+          "playedEval": -235,
+          "evalLoss": -15,
+          "quietAlt": -251,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 9,
+          "san": "d5+",
+          "score": 0.005710607641712706,
+          "playedEval": 33,
+          "evalLoss": 321,
+          "quietAlt": 354,
+          "shape": "discovered",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 28,
+          "san": "Nf5",
+          "score": 0.516343931689704,
+          "playedEval": 606,
+          "evalLoss": 34,
+          "quietAlt": 640,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs vjd369 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 14,
+          "san": "Qxc7",
+          "score": 0.0008126828399585672,
+          "playedEval": -320,
+          "evalLoss": 701,
+          "quietAlt": 381,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs seonardolanti — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs easylondon — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs esteban00007 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs tyo6k — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 15,
+          "san": "Nd2+",
+          "score": 0.07183872704957729,
+          "playedEval": 296,
+          "evalLoss": 529,
+          "quietAlt": 803,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs MiguelAngel51 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 13,
+          "san": "Qxe5",
+          "score": 0.0003821196334317092,
+          "playedEval": -219,
+          "evalLoss": 750,
+          "quietAlt": 531,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs cabbagefishy — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 7,
+          "san": "b5",
+          "score": 0.0004020490798523955,
+          "playedEval": -630,
+          "evalLoss": 334,
+          "quietAlt": -296,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 10,
+          "san": "Qe7",
+          "score": 0.0002842202329509052,
+          "playedEval": -1846,
+          "evalLoss": 857,
+          "quietAlt": -1091,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 16,
+          "san": "Qf6",
+          "score": 0.006422400592784578,
+          "playedEval": -1534,
+          "evalLoss": 126,
+          "quietAlt": -1408,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs t4mm0_hb — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 9,
+          "san": "Qe4+",
+          "score": 0.00025832072324429874,
+          "playedEval": -568,
+          "evalLoss": 993,
+          "quietAlt": 425,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 13,
+          "san": "Bxd2+",
+          "score": 0.001141933606008414,
+          "playedEval": -636,
+          "evalLoss": 216,
+          "quietAlt": -420,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 17,
+          "san": "Nd3",
+          "score": 0.000395901657967001,
+          "playedEval": -99990,
+          "evalLoss": 99275,
+          "quietAlt": -715,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 19,
+          "san": "Kh8",
+          "score": 0.0028152056457059777,
+          "playedEval": -99990,
+          "evalLoss": 20,
+          "quietAlt": null,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs UpikChes — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 7,
+          "san": "Nd7",
+          "score": 0.00036352570669982953,
+          "playedEval": -544,
+          "evalLoss": 357,
+          "quietAlt": -187,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Jalan123xyz — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 38,
+          "san": "Ke4",
+          "score": 0.005789885815109567,
+          "playedEval": -99990,
+          "evalLoss": 20,
+          "quietAlt": -99970,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs ReemLoYodea — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 16,
+          "san": "Nd7",
+          "score": 0.006900976763260513,
+          "playedEval": -721,
+          "evalLoss": 256,
+          "quietAlt": -465,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 31,
+          "san": "Qxf4",
+          "score": 0.0050434364163832145,
+          "playedEval": -802,
+          "evalLoss": 55,
+          "quietAlt": null,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs CT02136 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs mysterycat07 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 18,
+          "san": "Qxb3+",
+          "score": 0.0005917930425420423,
+          "playedEval": -586,
+          "evalLoss": 100576,
+          "quietAlt": 99990,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Hizzel45 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 17,
+          "san": "Qb1+",
+          "score": 0.09600891798661287,
+          "playedEval": 756,
+          "evalLoss": 50,
+          "quietAlt": 806,
+          "shape": "discovered",
+          "legacyRejectedBy": "necessary"
+        },
+        {
+          "moveNumber": 23,
+          "san": "Nd4+",
+          "score": 0.0031974130009644196,
+          "playedEval": 806,
+          "evalLoss": 137,
+          "quietAlt": 943,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs Simodeflow — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 8,
+          "san": "Ndxe4",
+          "score": 0.0010846525061065414,
+          "playedEval": -239,
+          "evalLoss": 239,
+          "quietAlt": 0,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 39,
+          "san": "Qxc2+",
+          "score": 0.003035654582229302,
+          "playedEval": 3696,
+          "evalLoss": 619,
+          "quietAlt": 3760,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs Colin1597 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Samy1111samy — 1 brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [
+        "12.Bd6"
+      ],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 12,
+          "san": "Bd6",
+          "score": 0.6133486716461122
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 12,
+          "san": "Bd6",
+          "score": 0.6133486716461122,
+          "playedEval": 120,
+          "evalLoss": 80,
+          "quietAlt": 200,
+          "shape": "discovered",
+          "legacyRejectedBy": "necessary"
+        },
+        {
+          "moveNumber": 23,
+          "san": "Rxc3",
+          "score": 0.0003663795523048953,
+          "playedEval": -99990,
+          "evalLoss": 99179,
+          "quietAlt": -811,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs JHON012889 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs offkeyg0at — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 6,
+          "san": "Nxd5",
+          "score": 0.0007092312978679116,
+          "playedEval": -389,
+          "evalLoss": 503,
+          "quietAlt": 114,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 8,
+          "san": "Qb4",
+          "score": 0.00018773796790459794,
+          "playedEval": -628,
+          "evalLoss": 780,
+          "quietAlt": 152,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 14,
+          "san": "Nxf6+",
+          "score": 0.005877738095853655,
+          "playedEval": -650,
+          "evalLoss": 198,
+          "quietAlt": -452,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs sleeepyxyz — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 13,
+          "san": "Nxh5",
+          "score": 0.001406554279934503,
+          "playedEval": -353,
+          "evalLoss": 301,
+          "quietAlt": -52,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 23,
+          "san": "Qxe8",
+          "score": 0.0032776088789375833,
+          "playedEval": -726,
+          "evalLoss": 175,
+          "quietAlt": -551,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs subaruglutton — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 11,
+          "san": "f4",
+          "score": 0.00028039839647576634,
+          "playedEval": -727,
+          "evalLoss": 727,
+          "quietAlt": 0,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Rico_Go_90 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 21,
+          "san": "Rg1",
+          "score": 0.15798213150112175,
+          "playedEval": 682,
+          "evalLoss": 79,
+          "quietAlt": 761,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs KK786047 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 17,
+          "san": "Rxe7+",
+          "score": 0.0025374081805158064,
+          "playedEval": -717,
+          "evalLoss": 194,
+          "quietAlt": -523,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs fredepayet — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 8,
+          "san": "Ba4",
+          "score": 0.00034757094977508574,
+          "playedEval": -526,
+          "evalLoss": 510,
+          "quietAlt": -16,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 36,
+          "san": "Nd4",
+          "score": 0.00022240288469687881,
+          "playedEval": -99970,
+          "evalLoss": 99109,
+          "quietAlt": -861,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs IvanSigmaPro — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 12,
+          "san": "Qxh4+",
+          "score": 0.0012661078465869488,
+          "playedEval": -788,
+          "evalLoss": 712,
+          "quietAlt": -76,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 20,
+          "san": "Nc6",
+          "score": 0.24377402660476669,
+          "playedEval": 1278,
+          "evalLoss": 116,
+          "quietAlt": 1394,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        },
+        {
+          "moveNumber": 31,
+          "san": "e5+",
+          "score": 0.015999304472427724,
+          "playedEval": 2418,
+          "evalLoss": 97512,
+          "quietAlt": 4842,
+          "shape": "discovered",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs DutraEdson — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 22,
+          "san": "Bxf4",
+          "score": 0.0016271949887731423,
+          "playedEval": -118,
+          "evalLoss": 546,
+          "quietAlt": 428,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Andrew-adel — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 19,
+          "san": "Nf4+",
+          "score": 0.05119778603062045,
+          "playedEval": 335,
+          "evalLoss": 370,
+          "quietAlt": 705,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 32,
+          "san": "Qf4+",
+          "score": 0.0070778382312122285,
+          "playedEval": 37,
+          "evalLoss": 99893,
+          "quietAlt": 1244,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs yuvarajspadeace — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs maybeitsTaha — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 4,
+          "san": "Qb5",
+          "score": 0.0004647654600592677,
+          "playedEval": -679,
+          "evalLoss": 598,
+          "quietAlt": -81,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs emeshhbhh — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 9,
+          "san": "Bxc3+",
+          "score": 0.018884917583812465,
+          "playedEval": -843,
+          "evalLoss": 168,
+          "quietAlt": -675,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 16,
+          "san": "Bxh5",
+          "score": 0.0003430274486274624,
+          "playedEval": -304,
+          "evalLoss": 414,
+          "quietAlt": 110,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 18,
+          "san": "Ne2+",
+          "score": 0.0003541354968476954,
+          "playedEval": -578,
+          "evalLoss": 302,
+          "quietAlt": -276,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 33,
+          "san": "g2",
+          "score": 0.00045293020628878384,
+          "playedEval": -788,
+          "evalLoss": 547,
+          "quietAlt": -241,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 44,
+          "san": "Ke2",
+          "score": 0.001424227245775179,
+          "playedEval": -757,
+          "evalLoss": 44,
+          "quietAlt": -735,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs ca_ffee — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 3,
+          "san": "Qxg5",
+          "score": 0.00024162600554210212,
+          "playedEval": -647,
+          "evalLoss": 760,
+          "quietAlt": 113,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 19,
+          "san": "Ne6+",
+          "score": 0.002957630882743043,
+          "playedEval": -665,
+          "evalLoss": 107,
+          "quietAlt": -558,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 21,
+          "san": "Bf4+",
+          "score": 0.002780546345835271,
+          "playedEval": -718,
+          "evalLoss": 177,
+          "quietAlt": -541,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 28,
+          "san": "Rxc6+",
+          "score": 0.000780253999583838,
+          "playedEval": -1405,
+          "evalLoss": 325,
+          "quietAlt": -1080,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Zakaria-siyed — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs uiewqosaoq — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs firefox30a — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs shahzaiiib_7 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 14,
+          "san": "Qxf7",
+          "score": 0.00410482322104423,
+          "playedEval": -99990,
+          "evalLoss": 0,
+          "quietAlt": null,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs arescroto — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs inchara05 — 1 brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [
+        "6.Bxf2+"
+      ],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 6,
+          "san": "Bxf2+",
+          "score": 0.8513307432066488
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 6,
+          "san": "Bxf2+",
+          "score": 0.8513307432066488,
+          "playedEval": 68,
+          "evalLoss": 38,
+          "quietAlt": 12,
+          "shape": "direct",
+          "legacyRejectedBy": null
+        }
+      ]
+    },
+    {
+      "name": "vs Synder19 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 17,
+          "san": "Qxd7+",
+          "score": 0.005975214378303156,
+          "playedEval": -318,
+          "evalLoss": 27,
+          "quietAlt": null,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 29,
+          "san": "Rd1+",
+          "score": 0.0006292665059725067,
+          "playedEval": -829,
+          "evalLoss": 296,
+          "quietAlt": -533,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs idkk_alexx — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 6,
+          "san": "Bg4",
+          "score": 0.000553412743483407,
+          "playedEval": -541,
+          "evalLoss": 535,
+          "quietAlt": -6,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 10,
+          "san": "Bxf5",
+          "score": 0.02802185841245607,
+          "playedEval": 128,
+          "evalLoss": 99862,
+          "quietAlt": 99990,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 11,
+          "san": "Bxg4",
+          "score": 0.002782136159272737,
+          "playedEval": -192,
+          "evalLoss": 308,
+          "quietAlt": 116,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 13,
+          "san": "Nf2",
+          "score": 0.0002930077656400045,
+          "playedEval": -207,
+          "evalLoss": 346,
+          "quietAlt": 134,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 14,
+          "san": "Ng4",
+          "score": 0.0013048251336555967,
+          "playedEval": -446,
+          "evalLoss": 250,
+          "quietAlt": -196,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Tavudoner — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs ali-omar16 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs LuizMG310 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 8,
+          "san": "Nb4",
+          "score": 0.001103694433758218,
+          "playedEval": -535,
+          "evalLoss": 241,
+          "quietAlt": -294,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 15,
+          "san": "Qb1",
+          "score": 0.0006672277986541134,
+          "playedEval": -1274,
+          "evalLoss": 643,
+          "quietAlt": -631,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs x-9109734949 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs hassanchess96 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Cesta97 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 5,
+          "san": "Nf7",
+          "score": 0.000352524404502729,
+          "playedEval": -368,
+          "evalLoss": 885,
+          "quietAlt": 517,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 9,
+          "san": "Qb4",
+          "score": 0.0009924074832630013,
+          "playedEval": -703,
+          "evalLoss": 309,
+          "quietAlt": -394,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 22,
+          "san": "Rxe6+",
+          "score": 0.0007583492145259331,
+          "playedEval": -164,
+          "evalLoss": 687,
+          "quietAlt": 523,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs papijay84 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 13,
+          "san": "Ng3+",
+          "score": 0.0034418899546720264,
+          "playedEval": -312,
+          "evalLoss": 626,
+          "quietAlt": 314,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs RandomYorx — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs HbbJbrl — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 14,
+          "san": "Bd7",
+          "score": 0.2973775867195717,
+          "playedEval": 595,
+          "evalLoss": 135,
+          "quietAlt": 730,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs camilo-2023 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs PolloLoko7776 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 11,
+          "san": "Nf6+",
+          "score": 0.0055150283713979835,
+          "playedEval": -80,
+          "evalLoss": 824,
+          "quietAlt": 744,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 12,
+          "san": "Qxd4",
+          "score": 0.013014284095722159,
+          "playedEval": -117,
+          "evalLoss": -37,
+          "quietAlt": -154,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 14,
+          "san": "Bg5+",
+          "score": 0.5514505087832878,
+          "playedEval": 146,
+          "evalLoss": 168,
+          "quietAlt": 314,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 17,
+          "san": "Bd5+",
+          "score": 0.309897672581709,
+          "playedEval": 408,
+          "evalLoss": 109,
+          "quietAlt": 517,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs Elder-Notes — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 11,
+          "san": "d5",
+          "score": 0.008616350385010277,
+          "playedEval": -12,
+          "evalLoss": 302,
+          "quietAlt": 290,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs CaioTALB — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Yancarlossx — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs jc266546 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 10,
+          "san": "Qxd4",
+          "score": 0.00016916915820540415,
+          "playedEval": -656,
+          "evalLoss": 686,
+          "quietAlt": 18,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 31,
+          "san": "Be5",
+          "score": 0.0005293571900802348,
+          "playedEval": -99920,
+          "evalLoss": 99289,
+          "quietAlt": -631,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 35,
+          "san": "Nf3",
+          "score": 0.002317050176302227,
+          "playedEval": -99970,
+          "evalLoss": 30,
+          "quietAlt": -99940,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 36,
+          "san": "Bd4",
+          "score": 0.0014954647661983979,
+          "playedEval": -99980,
+          "evalLoss": 20,
+          "quietAlt": -99960,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Teu197 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs tgvhtvbhtvv — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs udgdhshdhib3 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 6,
+          "san": "Ng5",
+          "score": 0.0006306719330230622,
+          "playedEval": -213,
+          "evalLoss": 476,
+          "quietAlt": -92,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs 54M111 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 21,
+          "san": "Qe1+",
+          "score": 0.02668477705999486,
+          "playedEval": 582,
+          "evalLoss": 99398,
+          "quietAlt": 99980,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs zetekkkk — 1 brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [
+        "19.Bb6+"
+      ],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 19,
+          "san": "Bb6+",
+          "score": 0.9026957231000152
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 19,
+          "san": "Bb6+",
+          "score": 0.9026957231000152,
+          "playedEval": 1025,
+          "evalLoss": 37,
+          "quietAlt": 685,
+          "shape": "direct",
+          "legacyRejectedBy": null
+        }
+      ]
+    },
+    {
+      "name": "vs wznozii — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Thunderray1 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs hudslim — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 10,
+          "san": "Bc4",
+          "score": 0.0005368254238676235,
+          "playedEval": -266,
+          "evalLoss": 532,
+          "quietAlt": 266,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 15,
+          "san": "Nxd6",
+          "score": 0.0029815509407357947,
+          "playedEval": -168,
+          "evalLoss": 467,
+          "quietAlt": 299,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 16,
+          "san": "Bxd6",
+          "score": 0.0006919896890539368,
+          "playedEval": -444,
+          "evalLoss": 263,
+          "quietAlt": -181,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 20,
+          "san": "exd8=Q+",
+          "score": 0.0005433346649538636,
+          "playedEval": -244,
+          "evalLoss": 2,
+          "quietAlt": null,
+          "shape": "promotion",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 25,
+          "san": "Rc8",
+          "score": 0.005462599908905473,
+          "playedEval": -601,
+          "evalLoss": 160,
+          "quietAlt": -441,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs ewwdnt — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Noordeep_K — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 31,
+          "san": "Be4+",
+          "score": 0.037708127696172225,
+          "playedEval": 99920,
+          "evalLoss": 70,
+          "quietAlt": 99990,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs tyo6k — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs tyo6k — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs tyo6k — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs tyo6k — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs TdLvaded — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs tyo6k — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 20,
+          "san": "Nxe4",
+          "score": 0.3262893280534159,
+          "playedEval": 549,
+          "evalLoss": 165,
+          "quietAlt": 714,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 24,
+          "san": "Qxd4+",
+          "score": 0.003942510637984665,
+          "playedEval": -12,
+          "evalLoss": 745,
+          "quietAlt": 733,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs hrkirat29 — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 20,
+          "san": "a1=Q",
+          "score": 0.01770088947394231,
+          "playedEval": 595,
+          "evalLoss": -12,
+          "quietAlt": 490,
+          "shape": "promotion",
+          "legacyRejectedBy": null
+        },
+        {
+          "moveNumber": 24,
+          "san": "Bxf3+",
+          "score": 0.2222744247064965,
+          "playedEval": 407,
+          "evalLoss": 237,
+          "quietAlt": 644,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs ibrahimbaayeh — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 23,
+          "san": "c8=Q",
+          "score": 0.002281069291220705,
+          "playedEval": 99960,
+          "evalLoss": -20,
+          "quietAlt": null,
+          "shape": "promotion",
+          "legacyRejectedBy": "necessary"
+        },
+        {
+          "moveNumber": 26,
+          "san": "Qh8",
+          "score": 0.010096026709667026,
+          "playedEval": 852,
+          "evalLoss": 99138,
+          "quietAlt": 99990,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 45,
+          "san": "b8=Q",
+          "score": 0.00637280502133907,
+          "playedEval": 0,
+          "evalLoss": 3950,
+          "quietAlt": 3950,
+          "shape": "promotion",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs lovebigbunda — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 21,
+          "san": "Nd6+",
+          "score": 0.0006940245766580736,
+          "playedEval": -1326,
+          "evalLoss": 325,
+          "quietAlt": -1001,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 27,
+          "san": "Nxf3+",
+          "score": 0.008577200474665233,
+          "playedEval": 1376,
+          "evalLoss": 98564,
+          "quietAlt": 99940,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 37,
+          "san": "Re3",
+          "score": 0.19219553943333184,
+          "playedEval": 99970,
+          "evalLoss": 0,
+          "quietAlt": 99970,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 10,
+          "san": "Qxg5",
+          "score": 0.00025689376549034126,
+          "playedEval": -581,
+          "evalLoss": 857,
+          "quietAlt": 276,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs LPtraceyy — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 8,
+          "san": "b6",
+          "score": 0.0011247875825387307,
+          "playedEval": -377,
+          "evalLoss": 344,
+          "quietAlt": -33,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 11,
+          "san": "Nxd4",
+          "score": 0.0007468802403933451,
+          "playedEval": -475,
+          "evalLoss": 548,
+          "quietAlt": 73,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 15,
+          "san": "Qxa4",
+          "score": 0.024414020117183577,
+          "playedEval": 116,
+          "evalLoss": 400,
+          "quietAlt": 516,
+          "shape": "discovered",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 49,
+          "san": "Rf4+",
+          "score": 0.18230208546805873,
+          "playedEval": 99960,
+          "evalLoss": 10,
+          "quietAlt": 99970,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 20,
+          "san": "Nxd3",
+          "score": 0.1105578219352474,
+          "playedEval": 746,
+          "evalLoss": 163,
+          "quietAlt": 909,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 8,
+          "san": "Ne4",
+          "score": 0.00026947548829052236,
+          "playedEval": -500,
+          "evalLoss": 559,
+          "quietAlt": 59,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 25,
+          "san": "Qxd2+",
+          "score": 0.00023955455317436312,
+          "playedEval": -285,
+          "evalLoss": 639,
+          "quietAlt": 354,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 46,
+          "san": "fxg1=Q",
+          "score": 0.0017055628860734313,
+          "playedEval": 635,
+          "evalLoss": 354,
+          "quietAlt": 989,
+          "shape": "promotion",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs qpqpELIqpqp — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 14,
+          "san": "axb5",
+          "score": 0.0013232946576041303,
+          "playedEval": -1070,
+          "evalLoss": 371,
+          "quietAlt": -699,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 20,
+          "san": "Kf3",
+          "score": 0.0001984655412320957,
+          "playedEval": -897,
+          "evalLoss": 897,
+          "quietAlt": 0,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 32,
+          "san": "Re5",
+          "score": 0.00028538207950557507,
+          "playedEval": -4294,
+          "evalLoss": 503,
+          "quietAlt": -3791,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 34,
+          "san": "Ke2",
+          "score": 0.004721402681738906,
+          "playedEval": -99980,
+          "evalLoss": 60,
+          "quietAlt": null,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 21,
+          "san": "Rxb3+",
+          "score": 0.02300878153044712,
+          "playedEval": 192,
+          "evalLoss": 513,
+          "quietAlt": 705,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 23,
+          "san": "Qxg1",
+          "score": 0.0006121951882515001,
+          "playedEval": -355,
+          "evalLoss": 513,
+          "quietAlt": 158,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 34,
+          "san": "Nf3",
+          "score": 0.04687213566226697,
+          "playedEval": 594,
+          "evalLoss": 132,
+          "quietAlt": 726,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs SquireSooty — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Renszx — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 21,
+          "san": "Qf3",
+          "score": 0.00033003428110483656,
+          "playedEval": -648,
+          "evalLoss": 1129,
+          "quietAlt": 481,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 24,
+          "san": "Be7",
+          "score": 0.0008229042426064872,
+          "playedEval": -1011,
+          "evalLoss": 447,
+          "quietAlt": -564,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 28,
+          "san": "Rd7",
+          "score": 0.0011985338346972667,
+          "playedEval": -815,
+          "evalLoss": 241,
+          "quietAlt": -574,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 29,
+          "san": "Bg2",
+          "score": 0.0006670986851514388,
+          "playedEval": -1188,
+          "evalLoss": 373,
+          "quietAlt": -815,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 22,
+          "san": "Qxe3+",
+          "score": 0.04224464825923345,
+          "playedEval": 715,
+          "evalLoss": 835,
+          "quietAlt": 1476,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs JudeTgraham — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs zhinnn046 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 16,
+          "san": "Nh4",
+          "score": 0.09395074343181876,
+          "playedEval": 550,
+          "evalLoss": 228,
+          "quietAlt": 778,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 27,
+          "san": "Be7",
+          "score": 0.0038428748006382645,
+          "playedEval": 1233,
+          "evalLoss": 98667,
+          "quietAlt": 99900,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 28,
+          "san": "Ba3",
+          "score": 0.0004264879617292945,
+          "playedEval": 1194,
+          "evalLoss": 98706,
+          "quietAlt": 99900,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 31,
+          "san": "Qe7",
+          "score": 0.004299033237567371,
+          "playedEval": 797,
+          "evalLoss": 99153,
+          "quietAlt": 99950,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs eldardizdarevic — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 9,
+          "san": "Qxb3",
+          "score": 0.00007411693516878358,
+          "playedEval": -609,
+          "evalLoss": 829,
+          "quietAlt": 220,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 15,
+          "san": "Nb3",
+          "score": 0.0018699632687590772,
+          "playedEval": -632,
+          "evalLoss": 120,
+          "quietAlt": -512,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 28,
+          "san": "Nc2",
+          "score": 0.014918185127002303,
+          "playedEval": 0,
+          "evalLoss": 504,
+          "quietAlt": 504,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 34,
+          "san": "Ne1+",
+          "score": 0.0007429194846679963,
+          "playedEval": -520,
+          "evalLoss": 432,
+          "quietAlt": -88,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 37,
+          "san": "Ng4+",
+          "score": 0.20942291193993767,
+          "playedEval": 362,
+          "evalLoss": 230,
+          "quietAlt": 592,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 78,
+          "san": "Bg3",
+          "score": 0.002070718009001595,
+          "playedEval": 3425,
+          "evalLoss": 875,
+          "quietAlt": 4300,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs Brimpol — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 19,
+          "san": "Nxd4",
+          "score": 0.00012551094306100796,
+          "playedEval": -99970,
+          "evalLoss": 100373,
+          "quietAlt": 403,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 27,
+          "san": "Kc6",
+          "score": 0.0026022809776472004,
+          "playedEval": -603,
+          "evalLoss": -2,
+          "quietAlt": null,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs tchristidis69 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 15,
+          "san": "Qd7",
+          "score": 0.0004689896991267175,
+          "playedEval": -861,
+          "evalLoss": 827,
+          "quietAlt": -34,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs evaforeva5 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 13,
+          "san": "Qe3",
+          "score": 0.004025604158666094,
+          "playedEval": 67,
+          "evalLoss": 583,
+          "quietAlt": 650,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 27,
+          "san": "Nxc6",
+          "score": 0.0010370350462063705,
+          "playedEval": -556,
+          "evalLoss": 1061,
+          "quietAlt": 505,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 29,
+          "san": "Nxe4",
+          "score": 0.0005402064402751504,
+          "playedEval": -574,
+          "evalLoss": 923,
+          "quietAlt": 349,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs TaroJa — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 6,
+          "san": "Qh5",
+          "score": 0.0002542809595865712,
+          "playedEval": -692,
+          "evalLoss": 767,
+          "quietAlt": 75,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 21,
+          "san": "Ke2",
+          "score": 0.0026662463382736037,
+          "playedEval": -822,
+          "evalLoss": 150,
+          "quietAlt": -672,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 40,
+          "san": "g8=Q+",
+          "score": 0.000060372434077401645,
+          "playedEval": -4298,
+          "evalLoss": 658,
+          "quietAlt": -3640,
+          "shape": "promotion",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs gangmember57 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 13,
+          "san": "O-O",
+          "score": 0.015132755615018617,
+          "playedEval": -73,
+          "evalLoss": 358,
+          "quietAlt": 285,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 23,
+          "san": "Qe8+",
+          "score": 0.001236882811826919,
+          "playedEval": -826,
+          "evalLoss": 257,
+          "quietAlt": -569,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Jsean04 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 7,
+          "san": "Nxh2",
+          "score": 0.0006106516022254602,
+          "playedEval": -260,
+          "evalLoss": 408,
+          "quietAlt": 148,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 15,
+          "san": "Kf7",
+          "score": 0.0001399155077610734,
+          "playedEval": -1249,
+          "evalLoss": 837,
+          "quietAlt": -412,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Samblues04 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 29,
+          "san": "Nxh3",
+          "score": 0.004204125628796632,
+          "playedEval": 288,
+          "evalLoss": 420,
+          "quietAlt": 708,
+          "shape": "discovered",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 31,
+          "san": "Rc2",
+          "score": 0.04374598866961275,
+          "playedEval": 174,
+          "evalLoss": 967,
+          "quietAlt": 1141,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs ybbbb235 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Julian20076 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 19,
+          "san": "Bxg5+",
+          "score": 0.0010113421189942996,
+          "playedEval": -296,
+          "evalLoss": 435,
+          "quietAlt": 139,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 21,
+          "san": "Rd5+",
+          "score": 0.00287264814106095,
+          "playedEval": -152,
+          "evalLoss": 687,
+          "quietAlt": 535,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 23,
+          "san": "Bd6+",
+          "score": 0.19054856536135037,
+          "playedEval": 692,
+          "evalLoss": 84,
+          "quietAlt": 776,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        },
+        {
+          "moveNumber": 30,
+          "san": "Qe6+",
+          "score": 0.0011322034999970308,
+          "playedEval": -262,
+          "evalLoss": 1105,
+          "quietAlt": 843,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Pedro_z_la — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 13,
+          "san": "Qxa2",
+          "score": 0.005047349063115117,
+          "playedEval": -752,
+          "evalLoss": 309,
+          "quietAlt": -456,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 25,
+          "san": "Qd2+",
+          "score": 0.3178749559878968,
+          "playedEval": 532,
+          "evalLoss": 64,
+          "quietAlt": 596,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs ScacchistaMilanista — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 17,
+          "san": "Nb5",
+          "score": 0.004901956240476529,
+          "playedEval": -925,
+          "evalLoss": 199,
+          "quietAlt": -726,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 20,
+          "san": "Ke1",
+          "score": 0.00027175549100335043,
+          "playedEval": -99980,
+          "evalLoss": 98978,
+          "quietAlt": -1002,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 21,
+          "san": "Kf2",
+          "score": 0.003040029000138658,
+          "playedEval": -1550,
+          "evalLoss": -191,
+          "quietAlt": null,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs ybbbb235 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 17,
+          "san": "Qd5",
+          "score": 0.00239746381768251,
+          "playedEval": -471,
+          "evalLoss": 110,
+          "quietAlt": -361,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 20,
+          "san": "exf6",
+          "score": 0.00037875877227959247,
+          "playedEval": -781,
+          "evalLoss": 1299,
+          "quietAlt": 442,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs merriebrn — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 32,
+          "san": "Na4",
+          "score": 0.005809091796577698,
+          "playedEval": -642,
+          "evalLoss": 180,
+          "quietAlt": -462,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 57,
+          "san": "Bxa2",
+          "score": 0.001892632414379301,
+          "playedEval": -99910,
+          "evalLoss": 10,
+          "quietAlt": -99900,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs ZachArguello — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 6,
+          "san": "Nxd4",
+          "score": 0.000775115399954111,
+          "playedEval": -368,
+          "evalLoss": 290,
+          "quietAlt": -78,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 12,
+          "san": "Bxd5",
+          "score": 0.0023944594809014496,
+          "playedEval": -544,
+          "evalLoss": 117,
+          "quietAlt": -427,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs evaswifeandshanice — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Asuspabida — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs velocitywagon — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs asra1l — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs evaswifeandshanice — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 12,
+          "san": "Nxb5",
+          "score": 0.08570493383360864,
+          "playedEval": 690,
+          "evalLoss": 257,
+          "quietAlt": 947,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 22,
+          "san": "Qxd6+",
+          "score": 0.0332659607756379,
+          "playedEval": 99980,
+          "evalLoss": 0,
+          "quietAlt": 99980,
+          "shape": "discovered",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs Jaekoi — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 5,
+          "san": "Nxd4",
+          "score": 0.0003693392460376141,
+          "playedEval": -496,
+          "evalLoss": 444,
+          "quietAlt": -52,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Wonky6 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 14,
+          "san": "Nc3",
+          "score": 0.5463331013830682,
+          "playedEval": -14,
+          "evalLoss": 147,
+          "quietAlt": 88,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs EDRICK12345 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 11,
+          "san": "Re1",
+          "score": 0.0001450561606067093,
+          "playedEval": -99870,
+          "evalLoss": 100277,
+          "quietAlt": 407,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 19,
+          "san": "Nf3",
+          "score": 0.00406805740875191,
+          "playedEval": -605,
+          "evalLoss": 4,
+          "quietAlt": -623,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 22,
+          "san": "Rb2",
+          "score": 0.0019955871141874412,
+          "playedEval": -857,
+          "evalLoss": 282,
+          "quietAlt": -575,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs alxgy1503 — 1 brilliancy (chess.com)",
+      "half": "test",
+      "expected": [
+        "23.Bc3"
+      ],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 23,
+          "san": "Bc3",
+          "score": 0.9486557349769992
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 9,
+          "san": "Bg5+",
+          "score": 0.0037923350559455203,
+          "playedEval": -307,
+          "evalLoss": 459,
+          "quietAlt": 152,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 16,
+          "san": "Bf6+",
+          "score": 0.00039371548819115525,
+          "playedEval": -333,
+          "evalLoss": 459,
+          "quietAlt": 126,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 23,
+          "san": "Bc3",
+          "score": 0.9486557349769992,
+          "playedEval": 12,
+          "evalLoss": 2,
+          "quietAlt": 14,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs JustinScotti — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs mikefoosh — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [
+        "12.Nxd5"
+      ],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 12,
+          "san": "Nxd5",
+          "score": 0.7713009688624402
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 12,
+          "san": "Nxd5",
+          "score": 0.7713009688624402,
+          "playedEval": 25,
+          "evalLoss": 66,
+          "quietAlt": 91,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        },
+        {
+          "moveNumber": 41,
+          "san": "Nf5+",
+          "score": 0.00022240288469687881,
+          "playedEval": -99830,
+          "evalLoss": 98741,
+          "quietAlt": -1089,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Simosley — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 23,
+          "san": "Qe6",
+          "score": 0.0005889907833657181,
+          "playedEval": -553,
+          "evalLoss": 432,
+          "quietAlt": -121,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs geoffreyjun72 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 13,
+          "san": "Bxd4",
+          "score": 0.0007950513763637936,
+          "playedEval": -589,
+          "evalLoss": 229,
+          "quietAlt": -360,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs datboygenee — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 9,
+          "san": "Qd7",
+          "score": 0.0007355733052392659,
+          "playedEval": -635,
+          "evalLoss": 432,
+          "quietAlt": -203,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Tigersushi7777 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 13,
+          "san": "Ba3",
+          "score": 0.0008069568421329498,
+          "playedEval": -400,
+          "evalLoss": 246,
+          "quietAlt": -154,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 20,
+          "san": "Bxb5",
+          "score": 0.0021547487045189594,
+          "playedEval": -583,
+          "evalLoss": 110,
+          "quietAlt": -473,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Ford1032 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Derento199 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 42,
+          "san": "Nb4",
+          "score": 0.00023010272793220856,
+          "playedEval": -618,
+          "evalLoss": 618,
+          "quietAlt": 0,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs WalmartSupercenter — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 11,
+          "san": "Qd2",
+          "score": 0.0005664426499608207,
+          "playedEval": -536,
+          "evalLoss": 268,
+          "quietAlt": -268,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 16,
+          "san": "Bf4",
+          "score": 0.000503726304928728,
+          "playedEval": -321,
+          "evalLoss": 447,
+          "quietAlt": 126,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 29,
+          "san": "Kd2",
+          "score": 0.11158421973884633,
+          "playedEval": 617,
+          "evalLoss": -18,
+          "quietAlt": null,
+          "shape": "discovered",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs mjmn1985 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 4,
+          "san": "Nb5",
+          "score": 0.0005997131309610297,
+          "playedEval": -490,
+          "evalLoss": 368,
+          "quietAlt": -122,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs ibrahimmbaaayeh — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 14,
+          "san": "Qe2+",
+          "score": 0.025994160797454452,
+          "playedEval": 1103,
+          "evalLoss": 300,
+          "quietAlt": 1403,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 25,
+          "san": "Bd5+",
+          "score": 0.014537562782744897,
+          "playedEval": 615,
+          "evalLoss": 99345,
+          "quietAlt": 99960,
+          "shape": "discovered",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs Serkannguneyy — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 26,
+          "san": "Bxg5",
+          "score": 0.021821434341152694,
+          "playedEval": 146,
+          "evalLoss": 375,
+          "quietAlt": 521,
+          "shape": "discovered",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 30,
+          "san": "Bh6",
+          "score": 0.0018662936668642192,
+          "playedEval": -125,
+          "evalLoss": 605,
+          "quietAlt": 480,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs jaiveerw — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs ibrahimmbaaayeh — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [
+        "21.Na1+"
+      ],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 21,
+          "san": "Na1+",
+          "score": 0.7458719419124826
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 21,
+          "san": "Na1+",
+          "score": 0.7458719419124826,
+          "playedEval": -16,
+          "evalLoss": 28,
+          "quietAlt": 12,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs ibrahimmbaaayeh — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs ibrahimmbaaayeh — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 26,
+          "san": "Qxc1",
+          "score": 0.5324215696147262,
+          "playedEval": 1218,
+          "evalLoss": 20,
+          "quietAlt": 1238,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        },
+        {
+          "moveNumber": 30,
+          "san": "f5",
+          "score": 0.06626818127116785,
+          "playedEval": 1075,
+          "evalLoss": 242,
+          "quietAlt": 1317,
+          "shape": "discovered",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs hiimlonelyy — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 8,
+          "san": "Bf5",
+          "score": 0.000428261549308986,
+          "playedEval": -436,
+          "evalLoss": 431,
+          "quietAlt": -5,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 11,
+          "san": "Bxd3",
+          "score": 0.00024404796802322595,
+          "playedEval": -520,
+          "evalLoss": 601,
+          "quietAlt": 81,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 12,
+          "san": "Bb4",
+          "score": 0.000365891295748994,
+          "playedEval": -670,
+          "evalLoss": 249,
+          "quietAlt": -421,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 21,
+          "san": "Rd6",
+          "score": 0.00008620663194284504,
+          "playedEval": -1317,
+          "evalLoss": 568,
+          "quietAlt": -749,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 24,
+          "san": "Nc5",
+          "score": 0.00039193103350861845,
+          "playedEval": -739,
+          "evalLoss": 387,
+          "quietAlt": -352,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs JosepYP — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 8,
+          "san": "Nxe4",
+          "score": 0.0007411229804565461,
+          "playedEval": -324,
+          "evalLoss": 271,
+          "quietAlt": -53,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 28,
+          "san": "Ra1+",
+          "score": 0.0013602484549220572,
+          "playedEval": -657,
+          "evalLoss": 1360,
+          "quietAlt": 703,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 31,
+          "san": "c1=Q+",
+          "score": 0.0014855225148457882,
+          "playedEval": -677,
+          "evalLoss": -40,
+          "quietAlt": null,
+          "shape": "promotion",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 34,
+          "san": "Kf7",
+          "score": 0.0022156905517757364,
+          "playedEval": -650,
+          "evalLoss": -2,
+          "quietAlt": null,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs sibantai — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs kamagar1910 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Dheoz — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 27,
+          "san": "Qxb4",
+          "score": 0.0006599199003678276,
+          "playedEval": -99990,
+          "evalLoss": 99142,
+          "quietAlt": -861,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 31,
+          "san": "Kf7",
+          "score": 0.003972356943809185,
+          "playedEval": -99980,
+          "evalLoss": 30,
+          "quietAlt": null,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs MrIngenio — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Rooooonaldd — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 21,
+          "san": "Qf3+",
+          "score": 0.0002200824543291276,
+          "playedEval": -99910,
+          "evalLoss": 99309,
+          "quietAlt": -601,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs hzrs — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 25,
+          "san": "Rd3+",
+          "score": 0.03268070548973486,
+          "playedEval": 1164,
+          "evalLoss": 98786,
+          "quietAlt": 99930,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs jojno — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 30,
+          "san": "Rb8",
+          "score": 0.0005397716389325668,
+          "playedEval": -702,
+          "evalLoss": 204,
+          "quietAlt": -498,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Rodrigolana00 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 17,
+          "san": "Be6",
+          "score": 0.0014295255983971596,
+          "playedEval": -497,
+          "evalLoss": 8,
+          "quietAlt": -586,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs blundermakersz — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 18,
+          "san": "Bxb4",
+          "score": 0.008116688546679464,
+          "playedEval": -575,
+          "evalLoss": 39,
+          "quietAlt": -540,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 32,
+          "san": "Rxg2",
+          "score": 0.006515993044897282,
+          "playedEval": -421,
+          "evalLoss": 39,
+          "quietAlt": -382,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs kamagar1910 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs chiqvitita — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 23,
+          "san": "Nb5",
+          "score": 0.25838496107021636,
+          "playedEval": 691,
+          "evalLoss": 66,
+          "quietAlt": 757,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        },
+        {
+          "moveNumber": 35,
+          "san": "Rxc7",
+          "score": 0.050732208370550924,
+          "playedEval": 1098,
+          "evalLoss": 98862,
+          "quietAlt": 99960,
+          "shape": "discovered",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs jobs-47 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 13,
+          "san": "Nxg5",
+          "score": 0.007448227725636609,
+          "playedEval": -303,
+          "evalLoss": 25,
+          "quietAlt": -325,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 42,
+          "san": "Bc1",
+          "score": 0.004217153885566306,
+          "playedEval": -99990,
+          "evalLoss": 0,
+          "quietAlt": null,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 47,
+          "san": "Bf3",
+          "score": 0.0028513664087716196,
+          "playedEval": -99970,
+          "evalLoss": 10,
+          "quietAlt": -99960,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs AIF1981 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Fryterzer — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Hilltopper00 — 1 brilliancy (chess.com)",
+      "half": "test",
+      "expected": [
+        "23.Rhd1"
+      ],
+      "missing": [
+        "23.Rhd1"
+      ],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 21,
+          "san": "Be5",
+          "score": 0.0005804061755541526,
+          "playedEval": -207,
+          "evalLoss": 588,
+          "quietAlt": 381,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs ChrissDan — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs ibrahimbaayeh — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs ibrahimmbaaayeh — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 19,
+          "san": "Be5",
+          "score": 0.0002607637695623854,
+          "playedEval": -392,
+          "evalLoss": 852,
+          "quietAlt": 460,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 21,
+          "san": "Nxd5+",
+          "score": 0.004867809674644997,
+          "playedEval": -399,
+          "evalLoss": 12,
+          "quietAlt": -512,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 28,
+          "san": "Qb5",
+          "score": 0.0011386979353588402,
+          "playedEval": -99980,
+          "evalLoss": 70,
+          "quietAlt": -99920,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 34,
+          "san": "Rd7+",
+          "score": 0.002361255609174381,
+          "playedEval": -884,
+          "evalLoss": 23,
+          "quietAlt": -861,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 45,
+          "san": "Rf1",
+          "score": 0.0035175978897554047,
+          "playedEval": -99990,
+          "evalLoss": 40,
+          "quietAlt": -99950,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs pranayjain1234 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 10,
+          "san": "Qd6",
+          "score": 0.0008342315904177189,
+          "playedEval": -679,
+          "evalLoss": 630,
+          "quietAlt": -49,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs kyletanhaha — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs tyo6k — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs valentinmy — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs ibrahimmbaaayeh — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 15,
+          "san": "Nxc5",
+          "score": 0.11273219547645709,
+          "playedEval": 286,
+          "evalLoss": 258,
+          "quietAlt": 544,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs Uhoy03 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 27,
+          "san": "Bxd7",
+          "score": 0.017874641542518867,
+          "playedEval": 1490,
+          "evalLoss": 98450,
+          "quietAlt": 99940,
+          "shape": "discovered",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs Pickleball_Queen1976 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 20,
+          "san": "Rf5",
+          "score": 0.05751040357915901,
+          "playedEval": 664,
+          "evalLoss": 161,
+          "quietAlt": 825,
+          "shape": "discovered",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 21,
+          "san": "Ne4",
+          "score": 0.1522726808767306,
+          "playedEval": 498,
+          "evalLoss": 159,
+          "quietAlt": 657,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 32,
+          "san": "R5d4",
+          "score": 0.004715730632388903,
+          "playedEval": 0,
+          "evalLoss": 357,
+          "quietAlt": 345,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 33,
+          "san": "Nd6",
+          "score": 0.00017484959386263518,
+          "playedEval": -517,
+          "evalLoss": 898,
+          "quietAlt": 381,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Sia-Le-Blanc — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs omarabia — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 13,
+          "san": "Nxe4",
+          "score": 0.0004915372095480153,
+          "playedEval": -456,
+          "evalLoss": 456,
+          "quietAlt": 0,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 30,
+          "san": "Qxf3",
+          "score": 0.0035705795365470394,
+          "playedEval": -519,
+          "evalLoss": 181,
+          "quietAlt": -338,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 31,
+          "san": "Rxh2",
+          "score": 0.0033894508170810374,
+          "playedEval": -651,
+          "evalLoss": 88,
+          "quietAlt": -563,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs accionhero — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs madhangobinat — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 8,
+          "san": "Qxh2",
+          "score": 0.0000710784730809299,
+          "playedEval": -239,
+          "evalLoss": 1041,
+          "quietAlt": 802,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 16,
+          "san": "Rb8",
+          "score": 0.0004837261587883351,
+          "playedEval": -636,
+          "evalLoss": 402,
+          "quietAlt": -234,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 17,
+          "san": "Bd5",
+          "score": 0.0016896717879156878,
+          "playedEval": -852,
+          "evalLoss": 202,
+          "quietAlt": -650,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 18,
+          "san": "Nxd5",
+          "score": 0.002482433039911771,
+          "playedEval": -979,
+          "evalLoss": 90,
+          "quietAlt": -889,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 22,
+          "san": "Be7",
+          "score": 0.004822557216869188,
+          "playedEval": -99980,
+          "evalLoss": 0,
+          "quietAlt": -99990,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs diwa_kar1999 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [
+        "26.Ne5+"
+      ],
+      "divergences": [],
+      "flagged": [
+        {
+          "moveNumber": 26,
+          "san": "Ne5+",
+          "score": 0.679036079522599
+        }
+      ],
+      "candidates": [
+        {
+          "moveNumber": 26,
+          "san": "Ne5+",
+          "score": 0.679036079522599,
+          "playedEval": 567,
+          "evalLoss": -25,
+          "quietAlt": 542,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        }
+      ]
+    },
+    {
+      "name": "vs Jhonny021 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Anja_1971 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 14,
+          "san": "Bxb4",
+          "score": 0.0015507865573111464,
+          "playedEval": -136,
+          "evalLoss": 311,
+          "quietAlt": 175,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs MentorAdil — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 9,
+          "san": "Bxc6+",
+          "score": 0.00046290157745968103,
+          "playedEval": -365,
+          "evalLoss": 347,
+          "quietAlt": -18,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Advika230621 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs sandy-74 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs ganorterra — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 14,
+          "san": "Bd4",
+          "score": 0.0007300960182181493,
+          "playedEval": -595,
+          "evalLoss": 346,
+          "quietAlt": -249,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs MatheusFelippy — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 10,
+          "san": "Bxh2",
+          "score": 0.00044019485210528106,
+          "playedEval": -231,
+          "evalLoss": 383,
+          "quietAlt": 152,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs lok_2669 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 7,
+          "san": "Qb5",
+          "score": 0.01337812562369864,
+          "playedEval": -564,
+          "evalLoss": 1078,
+          "quietAlt": 514,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs Gokuljam99 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs jbarra91 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs ThiagoTavares0101 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs jkurta — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 17,
+          "san": "Nd5",
+          "score": 0.02210270444371265,
+          "playedEval": -596,
+          "evalLoss": 100,
+          "quietAlt": -496,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs lucario_45 — 1 brilliancy (chess.com)",
+      "half": "test",
+      "expected": [
+        "7.Qxc5"
+      ],
+      "missing": [
+        "7.Qxc5"
+      ],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 19,
+          "san": "Re1",
+          "score": 0.003804794994708951,
+          "playedEval": -712,
+          "evalLoss": -33,
+          "quietAlt": -807,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs saints20092022 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs DhanushDragon — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 21,
+          "san": "Ng5",
+          "score": 0.00923557464879443,
+          "playedEval": 922,
+          "evalLoss": 368,
+          "quietAlt": 1290,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 32,
+          "san": "Bg5+",
+          "score": 0.055640749672991284,
+          "playedEval": 227,
+          "evalLoss": 314,
+          "quietAlt": 541,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs paracelso666 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs JustALittleBread — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 27,
+          "san": "f2",
+          "score": 0.00021989882441030538,
+          "playedEval": -1800,
+          "evalLoss": 721,
+          "quietAlt": -1079,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 28,
+          "san": "f1=Q+",
+          "score": 0.0006297323671529196,
+          "playedEval": -2042,
+          "evalLoss": 91,
+          "quietAlt": -1951,
+          "shape": "promotion",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs firusito — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs MAGAKINGTRUMP — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Maloye — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 16,
+          "san": "Na5",
+          "score": 0.029680004887691024,
+          "playedEval": 310,
+          "evalLoss": 423,
+          "quietAlt": 733,
+          "shape": "discovered",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs ManuelOniszczuk — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Ameer_the_origanal — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs huji890 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs KOYWizard101 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Marinalapita — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs free2006_free — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Abdulla2805 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs BenCZ68 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 12,
+          "san": "Nh4",
+          "score": 0.004081223977141888,
+          "playedEval": -619,
+          "evalLoss": 83,
+          "quietAlt": -536,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 17,
+          "san": "Bxd6",
+          "score": 0.0004718010006891423,
+          "playedEval": -1030,
+          "evalLoss": 282,
+          "quietAlt": -748,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 20,
+          "san": "Nxe4",
+          "score": 0.0007179044888254213,
+          "playedEval": -1424,
+          "evalLoss": 282,
+          "quietAlt": -1142,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 28,
+          "san": "Nd7",
+          "score": 0.0008836451671201248,
+          "playedEval": -99990,
+          "evalLoss": 100205,
+          "quietAlt": 215,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs AcroStorm1 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 16,
+          "san": "Qg3",
+          "score": 0.0007424150948194354,
+          "playedEval": -501,
+          "evalLoss": 352,
+          "quietAlt": -149,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs El_Champion76 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 7,
+          "san": "Nxg6+",
+          "score": 0.007790229839316121,
+          "playedEval": 20,
+          "evalLoss": 335,
+          "quietAlt": 192,
+          "shape": "discovered",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs bmfdaily777 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs eldstinto — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 12,
+          "san": "g6",
+          "score": 0.6096031418119934,
+          "playedEval": 63,
+          "evalLoss": 22,
+          "quietAlt": -310,
+          "shape": "discovered",
+          "legacyRejectedBy": null
+        }
+      ]
+    },
+    {
+      "name": "vs Mo2Shiftyyy — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Abu77Abu77 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs liyevaMelisa — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs LCVLCVLCV — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs dfxfdfg — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs ahamedaboshadad — 1 brilliancy (chess.com)",
+      "half": "test",
+      "expected": [
+        "15.Qf7"
+      ],
+      "missing": [
+        "15.Qf7"
+      ],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs pplumom — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs erico-viana — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs tsokolate99 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs arg2117 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 16,
+          "san": "Bxf2+",
+          "score": 0.040862114661188685,
+          "playedEval": 110,
+          "evalLoss": 338,
+          "quietAlt": 448,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 17,
+          "san": "Nc2",
+          "score": 0.000593711199917426,
+          "playedEval": -99990,
+          "evalLoss": 100077,
+          "quietAlt": 87,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs SilkyDigit — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs xtremady — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Afiful2134 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 12,
+          "san": "Nxb5",
+          "score": 0.2892892152685834,
+          "playedEval": 716,
+          "evalLoss": 55,
+          "quietAlt": 766,
+          "shape": "direct",
+          "legacyRejectedBy": "necessary"
+        },
+        {
+          "moveNumber": 19,
+          "san": "Nxg6",
+          "score": 0.03509602448755639,
+          "playedEval": 262,
+          "evalLoss": 309,
+          "quietAlt": 571,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs Faran51 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 12,
+          "san": "Qa6",
+          "score": 0.0006319519131705221,
+          "playedEval": -1188,
+          "evalLoss": 786,
+          "quietAlt": -402,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs iulianz23 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs TheD1dl3r609 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs tyo6k — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": []
+    },
+    {
+      "name": "vs Ja_sherpa — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 7,
+          "san": "Bg5",
+          "score": 0.00039022716226345814,
+          "playedEval": -517,
+          "evalLoss": 832,
+          "quietAlt": 315,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs udgdhshdhib3 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 33,
+          "san": "a4",
+          "score": 0.00028988189250859147,
+          "playedEval": -522,
+          "evalLoss": 629,
+          "quietAlt": 107,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs tyo6k — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 21,
+          "san": "cxb2",
+          "score": 0.13882937509550172,
+          "playedEval": 788,
+          "evalLoss": 10,
+          "quietAlt": 794,
+          "shape": "discovered",
+          "legacyRejectedBy": "necessary"
+        },
+        {
+          "moveNumber": 36,
+          "san": "Qf1+",
+          "score": 0.010065335734618404,
+          "playedEval": 540,
+          "evalLoss": 99440,
+          "quietAlt": 99980,
+          "shape": "discovered",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs tyo6k — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 18,
+          "san": "O-O-O",
+          "score": 0.004195438210808596,
+          "playedEval": -536,
+          "evalLoss": 44,
+          "quietAlt": -492,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 20,
+          "san": "d4",
+          "score": 0.0035451170022937624,
+          "playedEval": -595,
+          "evalLoss": 63,
+          "quietAlt": -532,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs param_sandhu721 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 11,
+          "san": "Nb4",
+          "score": 0.03929298341729106,
+          "playedEval": 158,
+          "evalLoss": 511,
+          "quietAlt": 669,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        },
+        {
+          "moveNumber": 14,
+          "san": "Qxh4+",
+          "score": 0.0007267131213304827,
+          "playedEval": -636,
+          "evalLoss": 680,
+          "quietAlt": 44,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs chris1313131 — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 12,
+          "san": "Bxf4",
+          "score": 0.013253733018554542,
+          "playedEval": -287,
+          "evalLoss": 88,
+          "quietAlt": -199,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    },
+    {
+      "name": "vs tyo6k — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 7,
+          "san": "Nc5",
+          "score": 0.00032500298400499155,
+          "playedEval": -230,
+          "evalLoss": 547,
+          "quietAlt": 317,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 22,
+          "san": "Nc4",
+          "score": 0.4956285521725272,
+          "playedEval": 480,
+          "evalLoss": 223,
+          "quietAlt": 703,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    },
+    {
+      "name": "vs tyo6k — no brilliancy (chess.com)",
+      "half": "test",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 12,
+          "san": "Qxb2",
+          "score": 0.0006969926370851843,
+          "playedEval": -483,
+          "evalLoss": 249,
+          "quietAlt": -234,
+          "shape": "discovered",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 13,
+          "san": "Nf5",
+          "score": 0.0008826692886071586,
+          "playedEval": -713,
+          "evalLoss": 228,
+          "quietAlt": -485,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 14,
+          "san": "Rg8",
+          "score": 0.00014905919471423724,
+          "playedEval": -1224,
+          "evalLoss": 550,
+          "quietAlt": -674,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 18,
+          "san": "Qd1+",
+          "score": 0.00021174755842285527,
+          "playedEval": -806,
+          "evalLoss": 707,
+          "quietAlt": -99,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 29,
+          "san": "Rxf2",
+          "score": 0.00022114153064465078,
+          "playedEval": -3571,
+          "evalLoss": 2861,
+          "quietAlt": -710,
+          "shape": "direct",
+          "legacyRejectedBy": "sound"
+        },
+        {
+          "moveNumber": 31,
+          "san": "b1=Q",
+          "score": 0.00004220511221944113,
+          "playedEval": -99910,
+          "evalLoss": 95839,
+          "quietAlt": -4071,
+          "shape": "promotion",
+          "legacyRejectedBy": "sound"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

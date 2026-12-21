@@ -94,7 +94,7 @@ if (missing.length) {
 const walk = (n: Node, f: Record<string, number>): number =>
   n.leaf ? n.w : walk(f[n.key] <= n.t ? n.left : n.right, f);
 
-/** Probability-like score in (0,1). Higher means more like a chess.com !!. */
+/** Ranking score in (0,1), not a calibrated probability of a correct label. */
 export function brilliancyScore(c: Candidate): number {
   const f = featureVector(c);
   let sum = 0;
@@ -102,5 +102,5 @@ export function brilliancyScore(c: Candidate): number {
   return 1 / (1 + Math.exp(-sum));
 }
 
-/** The decision threshold chosen on unbiased rows at training time. */
+/** The shipping threshold stored in the model artifact; see docs/detector-audit.md. */
 export const SCORE_CUT = model.cut;

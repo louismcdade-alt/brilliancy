@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-09-11T02:01:56.798Z",
+  "depth": 18,
+  "threshold": 0.61,
+  "modelSha256": "33c5271bd6c13fb72198dcdfab6b3292b804c2e418f0733db754d49b259c7eb1",
+  "detectorSha256": "cb8c2d08c20ee7fe57bc235e2788b3008c7d14900ac79137ea98595eaab6e012",
+  "fixtureSha256": "905860fb00be7e63375b260f419b3c9fa1ef4c07ecebc81f1b1c740e496c31ef",
+  "auditFixtureSha256": "5e9143693a1284f7f5e16526a308ca7c1ce33a0876d4aff4c9cf763f551b61b6",
+  "labelsSha256": "817882a34076d4c7d955eb6a5e62bcc095d4723ef64d1960364da5e334d24375",
+  "engineWrapperSha256": "a3319d826203ab852c481149e81cb7345c047db03314a98b9eda583f3cf8d425",
+  "scope": "1 of 305 games",
+  "limitation": "Existing labels and guards were used during development/training. These measurements are regression diagnostics, not independent generalisation accuracy. Audit negatives were added for this audit and must not be used to tune the threshold.",
+  "summary": {
+    "fit": {
+      "games": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "errors": 0,
+      "precision": null,
+      "recall": null
+    }
+  },
+  "games": [
+    {
+      "name": "vs GayFroge — no brilliancy (chess.com)",
+      "half": "fit",
+      "expected": [],
+      "missing": [],
+      "extra": [],
+      "divergences": [],
+      "flagged": [],
+      "candidates": [
+        {
+          "moveNumber": 10,
+          "san": "Ng4",
+          "score": 0.5416232050137844,
+          "playedEval": 73,
+          "evalLoss": 152,
+          "quietAlt": 225,
+          "shape": "direct",
+          "legacyRejectedBy": "strong"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

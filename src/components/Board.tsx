@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, type CSSProperties } from "react";
 
 type Orientation = "white" | "black";
 
@@ -12,6 +12,14 @@ interface BoardProps {
   seal?: string | null;
   arrow?: { from: string; to: string } | null;
   coords?: boolean;
+  /**
+   * Slide the piece of `lastMove` when the position steps FORWARD by that move.
+   * Off by default nowhere: a board whose FEN never changes (the gallery) never
+   * slides anything, so the only boards that move are the ones being stepped.
+   */
+  animate?: boolean;
+  /** Extra class on the frame, for boards with their own timing (the hero). */
+  className?: string;
 }
 
 // Crisp vector pieces (cburnett set) served from /public/pieces — the same
@@ -116,13 +124,77 @@ function describePosition({
   return parts.join(" ");
 }
 
-/** Center of a square in board-percentage coordinates, respecting orientation. */
-function squareCenter(square: string, orientation: Orientation) {
+/** Column and row of a square as drawn, 0-based from the top-left. */
+function squareGrid(square: string, orientation: Orientation) {
   const fileIdx = FILES.indexOf(square[0]);
   const rankIdx = parseInt(square[1], 10) - 1;
-  const col = orientation === "white" ? fileIdx : 7 - fileIdx;
-  const row = orientation === "white" ? 7 - rankIdx : rankIdx;
+  return {
+    col: orientation === "white" ? fileIdx : 7 - fileIdx,
+    row: orientation === "white" ? 7 - rankIdx : rankIdx,
+  };
+}
+
+/** Center of a square in board-percentage coordinates, respecting orientation. */
+function squareCenter(square: string, orientation: Orientation) {
+  const { col, row } = squareGrid(square, orientation);
   return { x: (col + 0.5) * 12.5, y: (row + 0.5) * 12.5 };
+}
+
+/**
+ * Which pieces should glide into place, if any.
+ *
+ * Only a FORWARD step slides: the piece that `lastMove` names has to be on its
+ * from-square in the previous position and on its to-square in this one. Stepping
+ * backwards, or jumping to a move twenty plies away, fails that test and the
+ * position simply changes — a piece sliding into a square it was already sitting
+ * on would describe a move nobody made. Castling slides the rook as well, since
+ * a king that glides while its rook teleports reads as a glitch.
+ */
+function slidesFor(
+  prevFen: string | null,
+  fen: string,
+  lastMove: { from: string; to: string } | null | undefined,
+  orientation: Orientation,
+): Map<string, { dx: number; dy: number }> {
+  const out = new Map<string, { dx: number; dy: number }>();
+  if (!prevFen || prevFen === fen || !lastMove) return out;
+  const before = parseFen(prevFen);
+  const after = parseFen(fen);
+  const moving = before.get(lastMove.from);
+  const landed = after.get(lastMove.to);
+  if (!moving || !landed || moving.color !== landed.color || after.has(lastMove.from)) return out;
+  const offset = (from: string, to: string) => {
+    const a = squareGrid(from, orientation);
+    const b = squareGrid(to, orientation);
+    return { dx: a.col - b.col, dy: a.row - b.row };
+  };
+  out.set(lastMove.to, offset(lastMove.from, lastMove.to));
+  const fileStep = FILES.indexOf(lastMove.to[0]) - FILES.indexOf(lastMove.from[0]);
+  if (moving.type === "k" && Math.abs(fileStep) === 2) {
+    const rank = lastMove.from[1];
+    const rookFrom = `${fileStep > 0 ? "h" : "a"}${rank}`;
+    const rookTo = `${fileStep > 0 ? "f" : "d"}${rank}`;
+    if (before.get(rookFrom)?.type === "r" && after.get(rookTo)?.type === "r") {
+      out.set(rookTo, offset(rookFrom, rookTo));
+    }
+  }
+  return out;
+}
+
+/**
+ * The red pen going round the offered piece: a loop that comes back past where
+ * it started, the same hand as the circle round a move on the scoresheet. In a
+ * 100-unit box so the stroke scales with the square it is drawn on.
+ */
+function InkLoop() {
+  return (
+    <svg className="sq-ink" viewBox="0 0 100 100" aria-hidden="true">
+      <path
+        pathLength={100}
+        d="M74 16 C52 4 16 12 10 44 C5 74 30 94 56 92 C84 89 97 64 90 38 C85 20 66 9 46 11"
+      />
+    </svg>
+  );
 }
 
 export function Board({
@@ -134,7 +206,22 @@ export function Board({
   seal,
   arrow,
   coords = true,
+  animate = true,
+  className,
 }: BoardProps) {
+  /**
+   * The position this board showed last, read during render to decide what
+   * slides. Written in an effect, so a re-render that doesn't change the FEN
+   * keeps the slide it already has rather than replaying it.
+   */
+  const prevFen = useRef<string | null>(null);
+  const slides = useMemo(
+    () => (animate ? slidesFor(prevFen.current, fen, lastMove, orientation) : new Map()),
+    [fen, lastMove?.from, lastMove?.to, orientation, animate],
+  );
+  useEffect(() => {
+    prevFen.current = fen;
+  }, [fen]);
   const cells = useMemo<Cell[]>(() => {
     const pieces = parseFen(fen);
     const ranks = orientation === "white" ? [8, 7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 8];
@@ -171,10 +258,19 @@ export function Board({
     return { start, end };
   }, [arrow, orientation]);
 
-  const sealPos = brilliantSquare ? squareCenter(brilliantSquare, orientation) : null;
+  /**
+   * The !! is written at the TOP-RIGHT CORNER of its square, straddling it.
+   *
+   * It used to hang above the square's centre, which put it outside the board
+   * whenever the brilliant move landed on the back rank — and the board clipped
+   * its own overflow, so 16.Qb8+!! in the Opera Game showed two red specks and
+   * no mark. Anchored to the corner, a back-rank !! pokes a little way into the
+   * margin above the diagram, which is where an annotator would have written it.
+   */
+  const sealCorner = brilliantSquare ? squareGrid(brilliantSquare, orientation) : null;
 
   return (
-    <div className="board-frame">
+    <div className={["board-frame", className].filter(Boolean).join(" ")}>
       <div
         className="board"
         role="img"
@@ -187,6 +283,7 @@ export function Board({
           const isSac = sacSquare === c.square && !isBril;
           const showFile = coords && c.rankIdx === (orientation === "white" ? 0 : 7);
           const showRank = coords && c.fileIdx === (orientation === "white" ? 0 : 7);
+          const slide = slides.get(c.square);
           return (
             <div
               key={c.square}
@@ -203,12 +300,21 @@ export function Board({
             >
               {c.piece && (
                 <img
-                  className={`piece piece-${c.piece.color}`}
+                  // A new key per slide remounts the image, which is what
+                  // restarts its CSS animation on the next move.
+                  key={slide ? `slide-${fen}` : "still"}
+                  className={`piece piece-${c.piece.color}${slide ? " piece-slide" : ""}`}
+                  style={
+                    slide
+                      ? ({ "--dx": slide.dx, "--dy": slide.dy } as CSSProperties)
+                      : undefined
+                  }
                   src={pieceSrc(c.piece)}
                   alt=""
                   draggable={false}
                 />
               )}
+              {isSac && <InkLoop key={`ink-${fen}`} />}
               {showFile && <span className="sq-coord sq-coord-file">{c.square[0]}</span>}
               {showRank && <span className="sq-coord sq-coord-rank">{c.square[1]}</span>}
             </div>
@@ -245,8 +351,12 @@ export function Board({
           </svg>
         )}
 
-        {seal && sealPos && (
-          <div className="board-seal" style={{ left: `${sealPos.x}%`, top: `${sealPos.y}%` }}>
+        {seal && sealCorner && (
+          <div
+            key={`seal-${brilliantSquare}-${fen}`}
+            className="board-seal"
+            style={{ left: `${(sealCorner.col + 1) * 12.5}%`, top: `${sealCorner.row * 12.5}%` }}
+          >
             {seal}
           </div>
         )}

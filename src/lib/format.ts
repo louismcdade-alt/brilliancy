@@ -19,16 +19,20 @@ function minutes(seconds: number): string {
 /** chess.com `time_control` → human label ("600" → "10 min", "180+2" → "3 min + 2"). */
 export function formatTimeControl(tc: string): string {
   if (!tc) return "";
-  if (tc.includes("/")) {
+  tc = tc.trim();
+  if (tc === "-" || tc === "0") return "No clock";
+  if (/^\d+\/\d+$/.test(tc)) {
     const perMove = parseInt(tc.split("/")[1], 10);
+    if (!Number.isFinite(perMove) || perMove <= 0) return "Time control unavailable";
+    if (perMove < 86400) return `${minutes(perMove)}/move`;
     const days = Math.round(perMove / 86400);
     return `${days} day${days === 1 ? "" : "s"}/move`;
   }
-  if (tc.includes("+")) {
+  if (/^\d+\+\d+$/.test(tc)) {
     const [base, inc] = tc.split("+");
     return `${minutes(parseInt(base, 10))} + ${inc}`;
   }
-  return minutes(parseInt(tc, 10));
+  return /^\d+$/.test(tc) ? minutes(Number(tc)) : "Time control unavailable";
 }
 
 export function timeClassLabel(tc: TimeClass): string {
@@ -129,7 +133,7 @@ export function whyLabel(b: {
     return b.mateSoonPlies <= 1 ? "delivering mate" : m === 1 ? "and mate came next move" : `and mate followed ${m} moves later`;
   }
   if (b.kingMoves === 0 && b.kingRingDelta > 0) return "and the king has nowhere to run";
-  if (b.kingRingDelta >= 2) return "tearing open the king's cover";
+  if (b.kingRingDelta >= 2) return "increasing pressure around the king";
   // Only claim recovery when there was enough game left to observe it. A game
   // that ends on the sacrifice leaves the material offered but untaken, which
   // reads as recovered and is the opposite of true.
@@ -140,17 +144,16 @@ export function whyLabel(b: {
   // final-position reading. That is the original bug surviving in a narrower
   // window: a game ending 4 plies after an UNTAKEN sacrifice still read as
   // recovered. Six plies of `regain6` needs six plies of game.
-  if (b.regainPlies >= 6 && b.regain6 >= -0.5) return "and the material comes straight back";
+  if (b.regainPlies >= 6 && b.regain6 >= -0.5) return "and the played line kept or restored the material balance";
   return null;
 }
 
 /**
- * The full case for a move, as separate lines — the detector's own argument in
- * plain English, in the order it actually reasons.
+ * Measured evidence for a flagged move, not a reconstruction of the model.
  *
  * A single clause ("sacrifices the queen on b8") points AT the move; it never
  * says why that is brilliant rather than merely losing material. Each line here
- * is one gate the move had to clear, phrased from the number that cleared it, so
+ * describes what was measured, scoped to the searched lines or played game, so
  * a reader can disagree with a specific claim instead of trusting a verdict:
  *
  *   1. what was given up          the sacrifice itself
@@ -158,9 +161,8 @@ export function whyLabel(b: {
  *   3. why nothing quieter did    the margin over the best quiet alternative
  *   4. that it was still best     eval loss against the engine's top move
  *
- * Line 3 is the one that distinguishes a brilliancy from a strong move that
- * happened to cost material, and it is the gate this project spent the most
- * evidence on.
+ * The learned model can flag a move with a better quiet alternative. Show that
+ * counterevidence too; do not imply the retired necessary gate still applies.
  */
 export function reasonLines(b: {
   sacPiece: string | null;
@@ -179,8 +181,8 @@ export function reasonLines(b: {
   const name = b.sacPiece ? PIECE_NAME[b.sacPiece] : null;
   lines.push(
     name && b.sacSquare
-      ? `Gives up the ${name} on ${b.sacSquare} — ${b.sacrifice} pawns of material`
-      : `Gives up ${b.sacrifice} pawns of material`,
+      ? `Offers the ${name} on ${b.sacSquare} — ${b.sacrifice} pawns of material`
+      : `Offers ${b.sacrifice} pawns of material`,
   );
 
   const bought = whyLabel(b);
@@ -194,15 +196,21 @@ export function reasonLines(b: {
   if (b.quietMargin !== null && b.quietMargin > 0) {
     lines.push(
       b.quietMargin >= 1000
-        ? "No quiet move came anywhere close"
-        : `No quiet move came within ${(b.quietMargin / 100).toFixed(2)} of it`,
+        ? "Evaluated much higher than the quiet alternatives searched"
+        : `Evaluated ${(b.quietMargin / 100).toFixed(2)} pawns above the best quiet alternative searched`,
     );
+  } else if (b.quietMargin === null) {
+    lines.push("No quiet alternative was found in the searched lines; necessity is unproven");
+  } else if (b.quietMargin < 0) {
+    lines.push(Math.abs(b.quietMargin) >= 1000
+      ? "A quiet alternative searched evaluated much higher"
+      : `A quiet alternative searched evaluated ${(-b.quietMargin / 100).toFixed(2)} pawns higher`);
   }
 
   // Eval loss needs no mate guard: the tests below are upper bounds, so a
   // mate-scale value simply matches neither and adds no line.
-  if (b.evalLoss <= 0) lines.push("The engine's own first choice");
-  else if (b.evalLoss <= 40) lines.push(`Within ${(b.evalLoss / 100).toFixed(2)} of the engine's best`);
+  if (b.evalLoss <= 0) lines.push("Evaluated at least as highly as the engine's best pre-move line");
+  else if (b.evalLoss <= 40) lines.push(`Within ${(b.evalLoss / 100).toFixed(2)} pawns of the engine's best pre-move evaluation`);
 
   return lines;
 }
@@ -273,7 +281,7 @@ export function nearMissLine(c: {
  * that know the distance pass it and get "M3".
  */
 export function formatEval(cp: number, mate: number | null): string {
-  if (mate !== null) return `M${Math.abs(mate)}`;
+  if (mate !== null) return `${mate < 0 ? "-" : ""}M${Math.abs(mate)}`;
   if (Math.abs(cp) >= MATE_SCALE) return cp > 0 ? "M" : "-M";
   const pawns = cp / 100;
   return (pawns >= 0 ? "+" : "") + pawns.toFixed(1);

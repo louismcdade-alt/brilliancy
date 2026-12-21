@@ -96,7 +96,7 @@ export function SearchBar({
             className="search-input"
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            placeholder={variant === "hero" ? `your ${site} username` : "username"}
+            placeholder={variant === "hero" ? `${site} username` : "username"}
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}

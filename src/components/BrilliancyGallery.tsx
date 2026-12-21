@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Brilliancy } from "../types";
 import { Board } from "./Board";
 import { InkCircle } from "./BoardViewer";
@@ -8,7 +9,7 @@ function moveLabel(b: Brilliancy): string {
   return b.game.userColor === "w" ? `${b.moveNumber}.` : `${b.moveNumber}…`;
 }
 
-function SpecCard({ b, onOpen }: { b: Brilliancy; onOpen: (b: Brilliancy) => void }) {
+function SpecCard({ b, index, onOpen }: { b: Brilliancy; index: number; onOpen: (b: Brilliancy) => void }) {
   return (
     /* The card is a summary and the viewer is where the position gets examined,
        so the whole sheet gets one spoken sentence rather than the board's full
@@ -18,6 +19,8 @@ function SpecCard({ b, onOpen }: { b: Brilliancy; onOpen: (b: Brilliancy) => voi
        listen to than it is to look at. */
     <button
       className="spec"
+      // Its place in the deal: sheets land one after another, not all at once.
+      style={{ "--i": index } as CSSProperties}
       onClick={() => onOpen(b)}
       aria-label={`${moveLabel(b)} ${b.san}, brilliant — ${sacrificeLabel(
         b.sacPiece,
@@ -75,8 +78,8 @@ export function BrilliancyGallery({
 }) {
   return (
     <div className="spec-grid">
-      {brilliancies.map((b) => (
-        <SpecCard key={`${b.game.id}-${b.ply}`} b={b} onOpen={onOpen} />
+      {brilliancies.map((b, i) => (
+        <SpecCard key={`${b.game.id}-${b.ply}`} b={b} index={i} onOpen={onOpen} />
       ))}
     </div>
   );

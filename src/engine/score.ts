@@ -94,7 +94,7 @@ if (missing.length) {
 const walk = (n: Node, f: Record<string, number>): number =>
   n.leaf ? n.w : walk(f[n.key] <= n.t ? n.left : n.right, f);
 
-/** Probability-like score in (0,1). Higher means more like a chess.com !!. */
+/** Ranking score in (0,1), not a calibrated probability of a correct label. */
 export function brilliancyScore(c: Candidate): number {
   const f = featureVector(c);
   let sum = 0;
@@ -115,5 +115,8 @@ export function brilliancyScore(c: Candidate): number {
  *
  * fit-final-model.mjs writes its own `cut`; if the model is ever refitted on
  * Stockfish 18 evaluations, re-choose this from that run, not from here.
+ *
+ * docs/detector-audit.md audits the Stockfish 16 build at the old 0.61
+ * cut, so its numbers predate this change.
  */
 export const SCORE_CUT = model.cut;

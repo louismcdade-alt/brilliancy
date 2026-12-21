@@ -1,4 +1,7 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Demo } from "./components/Demo";
+import { SavedAnalyses, useSavedAnalyses } from "./components/SavedAnalyses";
+import { Faq } from "./components/Faq";
 import type { Brilliancy, Game, Profile, Source, Stats } from "./types";
 import { SOURCE_LABEL } from "./types";
 import * as chesscom from "./api/chesscom";
@@ -15,7 +18,7 @@ import { StatsDashboard } from "./components/StatsDashboard";
 import { GameList } from "./components/GameList";
 import { BrilliancyGallery } from "./components/BrilliancyGallery";
 import { BoardViewer } from "./components/BoardViewer";
-import { Board } from "./components/Board";
+import { HeroBoard } from "./components/HeroBoard";
 
 /**
  * The two adapters expose the same five names, so the whole of the rest of this
@@ -84,9 +87,6 @@ function estimate(games: number): string {
   return `about ${Math.round(games / GAMES_PER_MINUTE)} minutes`;
 }
 
-// A Greek-gift sacrifice — decorates the hero with a recognizable !! motif.
-const HERO_FEN = "r1bq1rk1/ppp2ppp/2n2n2/3p4/1b1P4/2NB1N2/PPP2PPP/R1BQ1RK1 w - - 0 1";
-
 /**
  * Example handles have to be per-source: "Hikaru" on Lichess is not Nakamura,
  * and a chip that loads a stranger's games is worse than no chip at all.
@@ -145,12 +145,28 @@ function humanError(e: unknown, fallback: string): string {
 type Status = "idle" | "loading" | "loaded" | "error";
 
 interface ViewerState {
+  username?: string;
   game: Game;
   brilliancies: Brilliancy[];
   initialPly?: number;
 }
 
 export function App() {
+  const saved = useSavedAnalyses();
+  const [entryMode, setEntryMode] = useState<"username" | "link">("username");
+  const [showDemo, setShowDemo] = useState(false);
+  const demoStage = useRef<HTMLDivElement>(null);
+  const linkPlayer = useRef<HTMLInputElement>(null);
+  const [linkRecovered, setLinkRecovered] = useState(false);
+  useEffect(() => {
+    if (showDemo) {
+      demoStage.current?.focus({ preventScroll: true });
+      demoStage.current?.scrollIntoView({ block: "start" });
+    }
+  }, [showDemo]);
+  useEffect(() => {
+    if (linkRecovered && entryMode === "link") linkPlayer.current?.focus();
+  }, [linkRecovered, entryMode]);
   const [query, setQuery] = useState("");
   /**
    * The source the SEARCH BOX is set to. Deliberately separate from
@@ -171,6 +187,12 @@ export function App() {
   const [brilliancies, setBrilliancies] = useState<Brilliancy[]>([]);
   const [scanState, setScanState] = useState<"idle" | "running" | "done">("idle");
   const [progress, setProgress] = useState({ done: 0, total: 0 });
+  /**
+   * Which games in the running scan produced a brilliancy, by position in the
+   * scan. Drawn as red ticks on the progress line, so a long scan shows WHERE it
+   * found things rather than only a running total.
+   */
+  const [foundAt, setFoundAt] = useState<number[]>([]);
   const [engineWarming, setEngineWarming] = useState(false);
   // Bytes of the engine's network downloaded so far, while it is downloading.
   // Null when there is no download to show (a warm cache, or not started).
@@ -213,6 +235,7 @@ export function App() {
   const [viewer, setViewer] = useState<ViewerState | null>(null);
 
   const cancelScan = useRef(false);
+  const navigation = useRef(0);
 
   /**
    * Games already scanned this session, keyed by chess.com game id.
@@ -224,9 +247,8 @@ export function App() {
    * search precisely so the same position always returns the same evaluation —
    * so a cached result is not merely similar to a fresh one, it is identical.
    *
-   * In memory only, never localStorage: the site's claim is that nothing leaves
-   * the page, and a cache that survives the tab would make that harder to say
-   * plainly. It empties on reload, which is the correct trade.
+   * This calculation cache empties on reload. Optional saved replays are
+   * separate snapshots, so old detector results never silently skip a new scan.
    *
    * KEYED BY SOURCE, GAME **AND COLOUR**. A scan only judges one side, so the
    * same game has two different answers depending on whose moves are being
@@ -349,10 +371,33 @@ export function App() {
   }, [games]);
 
   async function loadUser(name: string, forceSource?: Source) {
+    // Recover a game link entered in the default search before requesting a profile.
+    const text = name.trim();
+    if (/^(?:https?:\/\/)?(?:www\.)?(?:chess\.com|lichess\.org)\//i.test(text)) {
+      const url = new URL(/^https?:\/\//i.test(text) ? text : `https://${text}`);
+      const host = url.hostname.replace(/^www\./, "");
+      const isGame = host === "chess.com"
+        ? /^\/(?:game\/(?:live|daily)|analysis\/game\/(?:live|daily)|live\/game)\/\d+(?:\/|$)/i.test(url.pathname)
+        : /^\/[A-Za-z0-9]{8,12}(?:\/(?:white|black))?\/?$/.test(url.pathname);
+      if (isGame) {
+        navigation.current++;
+        cancelScan.current = true;
+        setProfile(null);
+        setStatus("idle");
+        setError(null);
+        setSingleError(null);
+        setGameUrl(url.href);
+        setQuery("");
+        setEntryMode("link");
+        setLinkRecovered(true);
+        return;
+      }
+    }
     const parsed = parseQuery(name, forceSource ?? source);
     const username = parsed.username;
     const site = parsed.source;
     if (!username) return;
+    const navigationId = ++navigation.current;
     // A pasted profile URL can override the picker; reflect that in the control
     // so it never shows a different site from the one being searched.
     if (site !== source) setSource(site);
@@ -373,6 +418,7 @@ export function App() {
     const api = API[site];
     try {
       const prof = await api.fetchProfile(username);
+      if (navigationId !== navigation.current) return;
       /**
        * Stats and games are each allowed to fail without losing the profile —
        * but a games failure is NOT allowed to fail silently. It used to be:
@@ -399,6 +445,7 @@ export function App() {
           return { games: [] as Game[], cap: GAMES_TO_LOAD, truncated: false };
         }),
       ]);
+      if (navigationId !== navigation.current) return;
       setProfile(prof);
       setStats(st);
       setGames(batch.games);
@@ -409,6 +456,7 @@ export function App() {
       setGamesFailed(gamesError !== null);
       setStatus("loaded");
     } catch (e) {
+      if (navigationId !== navigation.current) return;
       setStatus("error");
       setError(
         api.isNotFound(e)
@@ -453,19 +501,23 @@ export function App() {
    * THIS game" — those games are usually nowhere near the most recent 30, and
    * waiting out a full sweep to check one of them is absurd.
    */
-  async function scanOneGame() {
+  async function scanOneGame(direct?: Profile) {
+    const player = direct ?? profile;
     const raw = gameUrl.trim();
-    if (!raw || !profile || singleState === "working") return;
+    if (!raw || !player || singleState === "working") return;
+    const navigationId = navigation.current;
     setSingleState("working");
     setSingleError(null);
     try {
-      const game = await API[profile.source].fetchGameByUrl(profile.username, raw);
+      const game = await API[player.source].fetchGameByUrl(player.username, raw);
+      if (navigationId !== navigation.current) return;
       if (!game) {
         setSingleError(
-          `Couldn't find that ${SOURCE_LABEL[profile.source]} game among @${profile.username}'s games.`,
+          `Couldn't find that ${SOURCE_LABEL[player.source]} game among @${player.username}'s games.`,
         );
         return;
       }
+      if (direct) { setProfile(direct); setStats({}); setGames([game]); setBrilliancies([]); setNearMisses([]); setStatus("loaded"); setGamesFailed(false); setScanError(null); }
       await engine.init();
       // Collect near-misses here too. Analysing one game is the path someone
       // takes when they already believe there is something in it, which is
@@ -480,8 +532,10 @@ export function App() {
         },
       });
       const near = weighed.filter((n) => n.score < SCORE_CUT);
+      if (navigationId !== navigation.current) return;
       scanCache.current.set(cacheKey(game), found);
       nearCache.current.set(cacheKey(game), near);
+      saved.save({ game, brilliancies: found, username: player.username, savedAt: Date.now() });
       setBrilliancies((prev) => [
         ...prev.filter((b) => b.game.id !== game.id),
         ...found,
@@ -504,10 +558,22 @@ export function App() {
       // and the one saying how far back the archive walk actually looked — and
       // those are exactly the messages that must survive rather than be flattened
       // into a generic apology.
-      setSingleError(humanError(e, "Couldn't analyze that game. Try again shortly."));
+      if (navigationId === navigation.current) setSingleError(humanError(e, "Couldn't analyze that game. Try again shortly."));
     } finally {
       setSingleState("idle");
     }
+  }
+
+  function scanHomeLink() {
+    try {
+      const url = new URL(gameUrl.trim());
+      const host = url.hostname.toLowerCase().replace(/^www\./, "");
+      if (url.protocol !== "https:" || !["chess.com", "lichess.org"].includes(host)) throw new Error("Paste a full https game link from chess.com or Lichess.");
+      if (!query.trim()) throw new Error("Enter the username whose moves you want to analyse.");
+      const site: Source = host === "chess.com" ? "chesscom" : "lichess";
+      setSource(site);
+      void scanOneGame({ source: site, username: query.trim(), isOnline: false });
+    } catch (e) { setSingleError(humanError(e, "Paste a valid game link.")); }
   }
 
   async function runScan() {
@@ -518,6 +584,7 @@ export function App() {
     setScanError(null);
     setBrilliancies([]);
     setNearMisses([]);
+    setFoundAt([]);
     setProgress({ done: 0, total: toScan.length });
     setEngineWarming(true);
     setNetDownload(null);
@@ -588,9 +655,13 @@ export function App() {
         if (!cached && !cancelScan.current) {
           scanCache.current.set(cacheKey(game), found);
           nearCache.current.set(cacheKey(game), near);
+          saved.save({ game, brilliancies: found, username: profile?.username ?? query, savedAt: Date.now() });
         }
         moves += found.length;
-        if (found.length) setBrilliancies((prev) => [...prev, ...found]);
+        if (found.length) {
+          setBrilliancies((prev) => [...prev, ...found]);
+          setFoundAt((prev) => [...prev, i]);
+        }
         if (near.length) setNearMisses((prev) => [...prev, ...near]);
       } catch {
         // Skip a game that fails to analyze and keep the scan going — but COUNT
@@ -624,6 +695,7 @@ export function App() {
   }
 
   function reset() {
+    navigation.current++;
     cancelScan.current = true;
     setStatus("idle");
     setProfile(null);
@@ -654,8 +726,15 @@ export function App() {
               !!
             </span>
             <span>Brilliancy</span>
-            <span className="mark-sub">chess.com &amp; lichess</span>
+            <span className="mark-sub">for chess.com &amp; Lichess</span>
           </button>
+          {/* The landing page is one long sheet, and the explanation of what this
+              actually does sits at the bottom of it. */}
+          {!profile && (
+            <a className="topbar-link" href="#how-it-works">
+              How it works
+            </a>
+          )}
           {/* The topbar search is hidden below 860px — three controls will not
               fit beside the masthead on a phone — which left a loaded page with
               no visible way back to the search at all. The masthead button does
@@ -746,7 +825,15 @@ export function App() {
                   chess engine over them to surface your <strong>brilliant moves</strong> — the
                   sound sacrifices — next to your ratings and record.
                 </p>
-                <div className="hero-search-wrap">
+                {/* One sheet for the whole entry: which way in (the tabs on its
+                    top edge), then the field for it. Everything in here is
+                    something you fill in; everything outside it is reading. */}
+                <div className="hero-search-wrap entry-sheet">
+                  <div className="entry-mode" role="group" aria-label="Search method">
+                    <button className="btn btn-ghost" aria-pressed={entryMode === "username"} onClick={() => setEntryMode("username")}>Username</button>
+                    <button className="btn btn-ghost" aria-pressed={entryMode === "link"} onClick={() => setEntryMode("link")}>Game link</button>
+                  </div>
+                  {entryMode === "username" ? <>
                   <SearchBar
                     value={query}
                     onChange={setQuery}
@@ -755,7 +842,6 @@ export function App() {
                     onSubmit={() => loadUser(query)}
                     loading={status === "loading"}
                     variant="hero"
-                    autoFocus
                   />
                   <div className="hero-hint">
                     <span>Try</span>
@@ -780,6 +866,14 @@ export function App() {
                       </button>
                     ))}
                   </div>
+                  </> : <form className="home-game-form" onSubmit={e => { e.preventDefault(); scanHomeLink(); }}>
+                    <label>Game link<input type="url" required value={gameUrl} onChange={e => setGameUrl(e.target.value)} placeholder="https://www.chess.com/game/live/…" /></label>
+                    <label>Whose moves should we analyse?<input ref={linkPlayer} required value={query} onChange={e => setQuery(e.target.value)} placeholder="Player username" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} /></label>
+                    {linkRecovered && <p role="status">Game link recognised. Enter a player’s username to analyse their moves.</p>}
+                    <p>Use the username of a player in this game. Chess.com needs it to locate the game in their archives.</p>
+                    <button className="btn btn-bril" disabled={singleState === "working"}>{singleState === "working" ? "Finding and analysing game…" : "Analyse this game"}</button>
+                    {singleError && <p className="form-error" role="alert">{singleError}</p>}
+                  </form>}
                 </div>
                 {/* role="alert" implies assertive: this is a direct answer to
                     the user's own keypress, so interrupting is correct. Without
@@ -791,15 +885,22 @@ export function App() {
                   </div>
                 )}
               </div>
-              <div className="hero-stage">
-                <Board
-                  fen={HERO_FEN}
-                  orientation="white"
-                  arrow={{ from: "d3", to: "h7" }}
-                  brilliantSquare="h7"
-                  seal="!!"
-                  coords={false}
-                />
+              <div className="hero-side">
+                <div className="hero-stage" id="instant-example" ref={demoStage} tabIndex={-1}>
+                  {showDemo ? <Demo /> : <HeroBoard />}
+                </div>
+                {/* The example's way in sits under the board it opens, so the
+                    diagram that just played a sacrifice is also the thing that
+                    offers to walk you through it. */}
+                <div className="hero-stage-foot">
+                  {!showDemo && (
+                    <p className="hero-caption">
+                      Légal’s mate: <span className="written">5.Nxe5</span>
+                      <span className="bangs" aria-hidden="true">!!</span> leaves the queen hanging.
+                    </p>
+                  )}
+                  <button className="btn btn-ghost demo-trigger" aria-controls="instant-example" aria-expanded={showDemo} onClick={() => setShowDemo(!showDemo)}>{showDemo ? "Close example" : "Try an instant example"}</button>
+                </div>
               </div>
             </div>
           </section>
@@ -807,7 +908,7 @@ export function App() {
 
         {profile && (
           <>
-            <section className="wrap">
+            <section className="wrap profile-section">
               {/* showHero is !profile, so searching unmounts the hero and takes
                   the only h1 on the page with it — the document then started at
                   h2 and heading navigation had no top-level anchor. Naming the
@@ -817,11 +918,12 @@ export function App() {
                 Brilliant moves in @{profile.username}'s {activeSite} games
               </h1>
               <ProfileHeader profile={profile} />
-            </section>
-
-            <section className="wrap section" aria-labelledby="h-ratings">
               {/* Printed label above, written value below — the way a field on a
-                  form is filled in, not a row of oversized statistics. */}
+                  form is filled in, not a row of oversized statistics. These are
+                  the boxes under the name line at the head of the sheet: they
+                  describe the games loaded for THIS player, so they sit with the
+                  player rather than above the rating cards they used to be
+                  mistaken for a summary of. */}
               <div className="summary-strip">
                 <div className="summary-cell">
                   <div className="summary-label">Games loaded</div>
@@ -846,13 +948,6 @@ export function App() {
                   </div>
                 </div>
               </div>
-
-              <div className="section-head">
-                <div className="section-title">
-                  <h2 id="h-ratings">Ratings &amp; record</h2>
-                </div>
-              </div>
-              <StatsDashboard stats={stats} source={profile.source} />
             </section>
 
             <section className="wrap section" aria-labelledby="h-brilliancies">
@@ -881,7 +976,7 @@ export function App() {
                       <p>
                         Runs a chess engine in your browser over every move you played. Nothing
                         leaves this page. The first scan downloads the engine
-                        (~7&nbsp;MB); after that it's cached and instant.
+                        (~7&nbsp;MB). The download is cached; analysing new games still takes time.
                       </p>
                     </div>
                     <button
@@ -946,7 +1041,7 @@ export function App() {
                     </label>
                     <button
                       className="btn btn-ghost"
-                      onClick={scanOneGame}
+                      onClick={() => scanOneGame()}
                       disabled={!gameUrl.trim() || singleState === "working"}
                       aria-label={singleState === "working" ? "Analysing that game" : undefined}
                     >
@@ -962,10 +1057,10 @@ export function App() {
               )}
 
               {scanState === "running" && (
-                <div className="analyze-panel" style={{ flexDirection: "column", alignItems: "stretch" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <div className="analyze-panel scan-live">
+                  <div className="scan-live-head">
                     <span className="spinner" />
-                    <strong style={{ color: "var(--text-hi)" }}>
+                    <strong className="scan-live-title">
                       {/* On a cold cache this step is the engine download, so it
                           must say what it's waiting on — otherwise it reads as
                           a hang. */}
@@ -975,7 +1070,7 @@ export function App() {
                           : "Loading the engine — first time only, then it's cached…"
                         : `Analyzing game ${progress.done} of ${progress.total}`}
                     </strong>
-                    <button className="btn btn-ghost" style={{ marginLeft: "auto" }} onClick={stopScan}>
+                    <button className="btn btn-ghost" onClick={stopScan}>
                       Stop
                     </button>
                   </div>
@@ -1024,9 +1119,30 @@ export function App() {
                               width: `${progress.total ? (progress.done / progress.total) * 100 : 5}%`,
                             }}
                           />
+                          {/* A red tick where each find happened: the annotator's
+                              mark on the ruled line, so the bar shows where the
+                              scan struck something, not only how far it has got. */}
+                          {progress.total > 0 &&
+                            foundAt.map((i) => (
+                              <span
+                                key={i}
+                                className="progress-tick"
+                                style={{ left: `${((i + 0.5) / progress.total) * 100}%` }}
+                              />
+                            ))}
                         </div>
                         <div className="progress-meta">
-                          <span>{brilliancies.length} found so far</span>
+                          <span>
+                            {/* Keyed on the count so each new find remounts it and
+                                the number lands with a small jolt. */}
+                            <b
+                              key={brilliancies.length}
+                              className={`found-count ${brilliancies.length ? "is-bril" : ""}`}
+                            >
+                              {brilliancies.length}
+                            </b>{" "}
+                            found so far
+                          </span>
                           <span>{progress.total ? Math.round((progress.done / progress.total) * 100) : 0}%</span>
                         </div>
                       </>
@@ -1083,6 +1199,15 @@ export function App() {
               )}
             </section>
 
+            <section className="wrap section" aria-labelledby="h-ratings">
+              <div className="section-head">
+                <div className="section-title">
+                  <h2 id="h-ratings">Ratings &amp; record</h2>
+                </div>
+              </div>
+              <StatsDashboard stats={stats} source={profile.source} />
+            </section>
+
             <section className="wrap section" aria-labelledby="h-games">
               <div className="section-head">
                 <div className="section-title">
@@ -1105,6 +1230,8 @@ export function App() {
             </section>
           </>
         )}
+        <SavedAnalyses store={saved} onOpen={r => setViewer({ game: r.game, brilliancies: r.brilliancies, username: r.username, initialPly: r.brilliancies[0]?.ply })} />
+        <Faq />
       </main>
 
       <footer className="footer">
@@ -1164,7 +1291,7 @@ export function App() {
           game={viewer.game}
           brilliancies={viewer.brilliancies}
           initialPly={viewer.initialPly}
-          username={profile?.username}
+          username={viewer.username ?? profile?.username}
           onClose={() => setViewer(null)}
         />
       )}

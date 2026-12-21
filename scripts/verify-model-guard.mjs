@@ -17,6 +17,7 @@
  */
 import { chromium } from "playwright";
 import { fixtures } from "./fixtures.mjs";
+import { hasCompleteLabels } from "./lib/audit-labels.mjs";
 
 const guard = fixtures.filter((f) => (f.half ?? "guard") === "guard");
 
@@ -52,16 +53,16 @@ for (const fx of guard) {
   const missing = want.filter((w) => !found.flagged.includes(w));
   const extra = found.flagged.filter((f) => !want.includes(f));
   misses += missing.length;
-  extras += extra.length;
+  if (hasCompleteLabels(fx)) extras += extra.length;
 
   const ok = missing.length === 0;
   console.log(`${ok ? "✓" : "✗"} ${fx.name}`);
   console.log(`    flagged: ${found.flagged.join(", ") || "—"}`);
   if (missing.length) console.log(`    MISSED:  ${missing.join(", ")}`);
-  if (extra.length) console.log(`    extra:   ${extra.join(", ")}`);
+  if (extra.length) console.log(`    ${hasCompleteLabels(fx) ? "extra" : "unlabelled"}: ${extra.join(", ")}`);
   for (const s of found.scores) console.log(`      score ${s.s.toFixed(3)}  ${s.m}`);
 }
 
 console.log(`\n${misses} expected move(s) missed, ${extras} unexpected flag(s)`);
 await browser.close();
-process.exit(misses > 1 ? 1 : 0); // 24.Ne6 is a documented standing miss
+process.exit(misses > 0 || extras > 0 ? 1 : 0);

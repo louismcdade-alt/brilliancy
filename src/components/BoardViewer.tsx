@@ -3,6 +3,7 @@ import type { Brilliancy, Game } from "../types";
 import { parseGame, START_FEN } from "../chess/replay";
 import { shareBrilliancy } from "../lib/shareImage";
 import { shareBrilliancyGif } from "../lib/shareGif";
+import { Continuation } from "./Continuation";
 import { Board } from "./Board";
 import {
   formatEval,
@@ -36,6 +37,7 @@ type ShareState =
   | { kind: ShareKind; phase: "done" };
 
 export function BoardViewer({ game, brilliancies, initialPly, username, onClose }: BoardViewerProps) {
+  const [exploring, setExploring] = useState(false);
   const [share, setShare] = useState<ShareState>({ kind: null });
   const viewerRef = useRef<HTMLDivElement>(null);
   const moves = useMemo(() => {
@@ -62,7 +64,7 @@ export function BoardViewer({ game, brilliancies, initialPly, username, onClose 
   const orientation = game.userColor === "w" ? "white" : "black";
 
   const go = useCallback(
-    (next: number) => setPos(Math.max(0, Math.min(moves.length, next))),
+    (next: number) => { setExploring(false); setPos(Math.max(0, Math.min(moves.length, next))); },
     [moves.length],
   );
 
@@ -96,6 +98,7 @@ export function BoardViewer({ game, brilliancies, initialPly, username, onClose 
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (exploring && e.key !== "Escape") return;
       // Bound to window rather than scoped to the move list, deliberately: the
       // board is the thing being stepped through and focus could reasonably be
       // anywhere in the dialog. preventDefault because these keys also scroll,
@@ -109,7 +112,7 @@ export function BoardViewer({ game, brilliancies, initialPly, username, onClose 
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [pos, go, moves.length, onClose]);
+  }, [pos, go, moves.length, onClose, exploring]);
 
   /**
    * Open and close the dialog properly.
@@ -172,9 +175,13 @@ export function BoardViewer({ game, brilliancies, initialPly, username, onClose 
   // while the diagram showed move 50 — the current cell was simply off-screen.
   // "auto" rather than "smooth" so it needs no reduced-motion carve-out.
   useEffect(() => {
-    viewerRef.current
-      ?.querySelector(".move-cell.is-current")
-      ?.scrollIntoView({ block: "nearest", behavior: "auto" });
+    const cell = viewerRef.current?.querySelector<HTMLElement>(".move-cell.is-current");
+    const list = cell?.closest<HTMLElement>(".movelist");
+    if (!cell || !list) return;
+    const item = cell.getBoundingClientRect();
+    const box = list.getBoundingClientRect();
+    if (item.top < box.top) list.scrollTop -= box.top - item.top;
+    else if (item.bottom > box.bottom) list.scrollTop += item.bottom - box.bottom;
   }, [pos]);
 
   return (
@@ -192,97 +199,6 @@ export function BoardViewer({ game, brilliancies, initialPly, username, onClose 
         }`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="viewer-board">
-          <Board
-            fen={fen}
-            orientation={orientation}
-            lastMove={current ? { from: current.from, to: current.to } : null}
-            brilliantSquare={brilNow ? brilNow.to : null}
-            sacSquare={brilNow ? brilNow.sacSquare : null}
-            seal={brilNow ? "!!" : null}
-            arrow={brilNow ? { from: brilNow.from, to: brilNow.to } : null}
-          />
-          {/* This line already said the right thing on every step — the move
-              number, the SAN, the evaluation — it just wasn't saying it out
-              loud, so arrowing through a game was silent. Polite rather than
-              assertive: someone holding Right to scrub should not have each
-              intermediate move interrupt the last. */}
-          {/* aria-live sits on the TEXT, not on this wrapper. It used to wrap
-              the Share buttons too, so a GIF render — whose label ticks once per
-              frame — mutated an atomic live region dozens of times and made a
-              screen reader re-read the whole line, buttons included, on every
-              percent. Focusable controls do not belong inside a live region. */}
-          <div className="eval-readout">
-            {brilNow ? (
-              <>
-                <span aria-live="polite" aria-atomic="true">
-                  Brilliant — <b>{brilNow.san}!!</b> · eval{" "}
-                  {formatEval(brilNow.evalAfter, brilNow.mateIn)}
-                </span>
-                <button
-                  className="btn btn-bril btn-share"
-                  onClick={() => onShare(brilNow, "png")}
-                  disabled={share.kind !== null}
-                >
-                  {shareLabel("png", "Share image")}
-                </button>
-                <button
-                  className="btn btn-ghost btn-share"
-                  onClick={() => onShare(brilNow, "gif")}
-                  disabled={share.kind !== null}
-                  title="The same card as a looping GIF — the move plays out"
-                >
-                  {shareLabel("gif", "Share clip")}
-                </button>
-              </>
-            ) : current ? (
-              <span aria-live="polite" aria-atomic="true">
-                {Math.floor(idx / 2) + 1}
-                {current.color === "w" ? "." : "…"} <b>{current.san}</b>
-              </span>
-            ) : (
-              <span aria-live="polite" aria-atomic="true">
-                Starting position
-              </span>
-            )}
-          </div>
-          <div className="viewer-controls">
-            <button className="ctrl-btn" onClick={() => go(0)} disabled={pos === 0} aria-label="First move">
-              ⏮
-            </button>
-            <button className="ctrl-btn" onClick={() => go(pos - 1)} disabled={pos === 0} aria-label="Previous move">
-              ◀
-            </button>
-            <button
-              className="ctrl-btn"
-              onClick={() => go(pos + 1)}
-              disabled={pos === moves.length}
-              aria-label="Next move"
-            >
-              ▶
-            </button>
-            <button
-              className="ctrl-btn"
-              onClick={() => go(moves.length)}
-              disabled={pos === moves.length}
-              aria-label="Last move"
-            >
-              ⏭
-            </button>
-          </div>
-          {brilNow ? (
-            <div className="why-block">
-              <div className="why-head">why it&rsquo;s brilliant</div>
-              <ul className="why-list">
-                {reasonLines(brilNow).map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-        </div>
-
-        <div className="viewer-side">
           <div className="viewer-side-head">
             <div>
               <div className="game-opp" style={{ marginBottom: 6 }}>
@@ -312,9 +228,118 @@ export function BoardViewer({ game, brilliancies, initialPly, username, onClose 
             </div>
             {/* "Close" alone is ambiguous among the 57-plus controls in here. */}
             <button className="viewer-close" onClick={onClose} aria-label="Close game viewer">
-              ✕
+              <Icon d="M6 6l12 12M18 6L6 18" />
             </button>
           </div>
+        <div className="viewer-board">
+          {exploring && brilNow ? <Continuation key={brilNow.ply} move={brilNow} onBack={() => setExploring(false)} /> : <>
+          <Board
+            fen={fen}
+            orientation={orientation}
+            lastMove={current ? { from: current.from, to: current.to } : null}
+            brilliantSquare={brilNow ? brilNow.to : null}
+            sacSquare={brilNow ? brilNow.sacSquare : null}
+            seal={brilNow ? "!!" : null}
+            arrow={brilNow ? { from: brilNow.from, to: brilNow.to } : null}
+          />
+          {/* This line already said the right thing on every step — the move
+              number, the SAN, the evaluation — it just wasn't saying it out
+              loud, so arrowing through a game was silent. Polite rather than
+              assertive: someone holding Right to scrub should not have each
+              intermediate move interrupt the last. */}
+          {/* aria-live sits on the TEXT, not on this wrapper. It used to wrap
+              the Share buttons too, so a GIF render — whose label ticks once per
+              frame — mutated an atomic live region dozens of times and made a
+              screen reader re-read the whole line, buttons included, on every
+              percent. Focusable controls do not belong inside a live region. */}
+          <div className={`eval-readout${brilNow ? " is-bril" : ""}`}>
+            {brilNow ? (
+              <>
+                <span className="eval-line" aria-live="polite" aria-atomic="true">
+                  Brilliant — <b>{brilNow.san}<span className="bangs">!!</span></b> · eval{" "}
+                  {formatEval(brilNow.evalAfter, brilNow.mateIn)}
+                </span>
+                {/* The share buttons get their own row. Squeezed onto the
+                    readout's line they wrapped, and a wrapped flex row inside
+                    this column reported its one-line height — so the second
+                    button was drawn on top of the replay controls below it. */}
+                <span className="share-row">
+                  <button
+                    className="btn btn-bril btn-share"
+                    onClick={() => onShare(brilNow, "png")}
+                    disabled={share.kind !== null}
+                  >
+                    {shareLabel("png", "Share image")}
+                  </button>
+                  <button
+                    className="btn btn-ghost btn-share"
+                    onClick={() => onShare(brilNow, "gif")}
+                    disabled={share.kind !== null}
+                    title="The same card as a looping GIF — the move plays out"
+                  >
+                    {shareLabel("gif", "Share clip")}
+                  </button>
+                </span>
+              </>
+            ) : current ? (
+              <span aria-live="polite" aria-atomic="true">
+                {Math.floor(idx / 2) + 1}
+                {current.color === "w" ? "." : "…"} <b>{current.san}</b>
+              </span>
+            ) : (
+              <span aria-live="polite" aria-atomic="true">
+                Starting position
+              </span>
+            )}
+          </div>
+          {/* Drawn icons rather than the media-control characters these used to
+              be: ⏮ and ⏭ render as colour emoji on some phones and as tofu on
+              older desktops, so the four buttons never matched each other. */}
+          <div className="viewer-controls">
+            <button className="ctrl-btn" onClick={() => go(0)} disabled={pos === 0} aria-label="First move">
+              <Icon d="M7 5v14M18 6l-8 6 8 6z" fill />
+            </button>
+            <button className="ctrl-btn" onClick={() => go(pos - 1)} disabled={pos === 0} aria-label="Previous move">
+              <Icon d="M15 5l-7 7 7 7" />
+            </button>
+            <button
+              className="ctrl-btn"
+              onClick={() => go(pos + 1)}
+              disabled={pos === moves.length}
+              aria-label="Next move"
+            >
+              <Icon d="M9 5l7 7-7 7" />
+            </button>
+            <button
+              className="ctrl-btn"
+              onClick={() => go(moves.length)}
+              disabled={pos === moves.length}
+              aria-label="Last move"
+            >
+              <Icon d="M17 5v14M6 6l8 6-8 6z" fill />
+            </button>
+          </div>
+          {/* The arrow keys have always worked here and nothing said so. Hidden
+              on touch screens, which have no arrow keys to press. */}
+          <p className="viewer-hint">
+            Use <kbd>←</kbd> and <kbd>→</kbd> to step through the game.
+          </p>
+          {brilNow ? (
+            <div className="why-block">
+              <div className="why-head">Why it&rsquo;s brilliant</div>
+              <ul className="why-list">
+                {reasonLines(brilNow).map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+              <button className="btn btn-bril" onClick={() => setExploring(true)}>Explore replies</button>
+            </div>
+          ) : null}
+          </>}
+        </div>
+
+        <div className="viewer-side">
+
 
           <div className="movelist">
             {Array.from({ length: Math.ceil(moves.length / 2) }).map((_, row) => {
@@ -338,6 +363,22 @@ export function BoardViewer({ game, brilliancies, initialPly, username, onClose 
         </div>
       </div>
     </div>
+  );
+}
+
+/** A 24-unit line icon in the current text colour, for the viewer's controls. */
+function Icon({ d, fill = false }: { d: string; fill?: boolean }) {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        d={d}
+        fill={fill ? "currentColor" : "none"}
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
